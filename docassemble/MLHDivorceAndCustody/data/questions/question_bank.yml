@@ -4215,7 +4215,7 @@ if: tool_ID in ["custody_complaint", "custody_answer"]
 code: |
   children[i].basic_info
   
-  if children[i].is_shared_child and children[i].want_in_custody_case:
+  if children[i].is_shared_child:
     children[i].affidavit_of_parentage
     if not children[i].affidavit_of_parentage or children[i].affidavit_revoked:
       children[i].not_included_in_case_info
@@ -4954,28 +4954,30 @@ question: About ${children[i]}
 subquestion: |
   ${ collapse_template(why_ask_child_origin) }
 fields:
-  - "Are you and ${ other_parties[0] } both parents of ${children[i]}?": children[i].is_shared_child
+  - "Are you and ${ other_parties[0] } both legal parents of ${children[i]}?": children[i].is_shared_child
     datatype: radio
     choices: 
-      - "Yes, we are both ${children[i]}'s parents.": True
-      - "No, only one of us is ${children[i]}'s parent.": False
-  - "Should ${children[i]} be included in this custody case?": children[i].want_in_custody_case
-    datatype: yesnoradio
-    show if: children[i].is_shared_child
-  - note: ${collapse_template(children[i].include_custody_case_help)}
-    show if: children[i].is_shared_child
+      - "Yes, we are both ${children[i]}'s legal parents.": True
+      - "No, only one of us is ${children[i]}'s legal parent.": False
+  - note: ${collapse_template(legal_parents_help)}
 validation code: |
-  if children[i].is_shared_child and children[i].want_in_custody_case:
+  if children[i].is_shared_child:
     children[i].legal_parent = "both"
   else:
     children[i].legal_parent = "custody_other"
 ---
-template: children[i].include_custody_case_help                        
-subject: What if I'm not sure whether ${children[i].familiar()} should be included in the case?
+template: legal_parents_help                        
+subject: How do I know if we are both legal parents?
 content: |
-  Usually, you should answer **Yes** if you need a custody, parenting time, or child support order for ${children[i]}. 
+  There are several ways of becoming a legal parent: 
+  
+  * When a child's parents are **unmarried at the time of birth or conception,** the mother or birthing parent is automatically a legal parent. The other parent can become a legal parent through an Affidavit of Parentage or a court order. 
+  * If someone conceives or gives birth to a child **while they are married,** they are automatically a legal parent of the child, and their spouse is automatically the child's other legal parent.
+  * Someone can become the other legal parent of their spouse's child from a previous relationship through a **stepparent adoption.**
+  * A married couple can **adopt** a child together.
+  * A couple can become legal parents through a **legally valid surrogacy agreement.**
 
-  But if there is already a court order involving custody, parenting time, and/or child support for ${children[i].familiar()}, answer **No.** In that situation, a new request should usually be filed as a motion in the existing case.
+  To learn more, read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent). If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order.
 ---
 id: custody case parentage basics
 if: tool_ID in ["custody_complaint", "custody_answer"]
@@ -5035,25 +5037,22 @@ continue button field: children[i].not_included_in_case_info
 question: Important!
 subquestion: |
   % if not children[i].is_shared_child:
-  You said ${children[i]} is **not** your shared child with ${ other_parties[0] }. Because of this, ${children[i].familiar()} won't be included in the custody, parenting time, and child support parts of your custody case. However, information about them will be included on some forms.
-  % elif not children[i].want_in_custody_case:
-  You said ${children[i]} should not be included in the custody case. ${children[i].familiar()} won't be included in the custody, parenting time, and child support parts of your custody case. However, information about them will be included on some forms.
+  You said you and ${ other_parties[0] } are not both legal parents of ${children[i]}. 
+  
+  Because of this, ${children[i].familiar()} will not be included in the custody complaint or the order produced by this tool. However, this child will be listed on some of the other custody case forms. If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order. Read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent) for more information.
   % elif not children[i].affidavit_of_parentage:
-  You said you and ${ other_parties[0] } did not sign an affidavit of parentage for ${children[i]}. This means that you can't use this tool to create a custody complaint for ${children[i].familiar()}. 
-
-  ${children[i].familiar()} won't be included in the custody, parenting time, and child support parts of your custody case. However, information about them will be included on some forms.
-
-  ${collapse_template(how_get_affidavit)}
-
-  ${collapse_template(if_court_established_parentage)}
-
-  If you need more help you may want to speak to a lawyer. ${MLH_GUIDE_FULL}
+  You said you and ${ other_parties[0] } did not sign an Affidavit of Parentage for ${children[i]}. 
+  
+  Since you answered that you and ${ other_parties[0] } are both legal parents and you are not currently married, this means there must either:
+  
+  * be a court order establishing parentage, or 
+  * the child was born or adopted during a marriage, and there was a divorce case. 
+  
+  **If you did not already add your prior case in the Past Cases section as a case involving custody, parenting time, and child support, please go back and do this.** (Note that a final order in a parentage/paternity case typically includes sections on custody, parenting time, and support.)
   % elif children[i].affidavit_revoked:
   You said you the affidavit of parentage for ${children[i]} was revoked. This means that you can't use this tool to create a custody complaint for ${children[i].familiar()}. 
 
-  ${children[i].familiar()} won't be included in the custody, parenting time, and child support parts of your custody case. However, information about them will be included on some forms.
-
-  If you need more help you may want to speak to a lawyer. ${MLH_GUIDE_FULL}
+  Because of this, ${children[i].familiar()} will not be included in the custody complaint or the order produced by this tool. However, this child will be listed on some of the other custody case forms. If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order. Read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent) for more information.
   % elif children[i].marital_birth and not children[i].spouse_excluded_order:
   % if children[i].bio_parent == "user":
   You said:
@@ -5067,12 +5066,17 @@ subquestion: |
   * their spouse's parentage has not been revoked.
   % endif 
   
-  ${children[i].familiar()} won't be included in the custody, parenting time, and child support parts of your custody case. However, information about them will be included on some forms.
-
-  If you need more help you may want to speak to a lawyer. ${MLH_GUIDE_FULL}
+  Because of this, ${children[i].familiar()} will not be included in the custody complaint or the order produced by this tool. However, this child will be listed on some of the other custody case forms. If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order. Read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent) for more information.
   % endif
 validation code: |
-  children[i].legal_parent = "custody_other"
+  if not children[i].is_shared_child:
+    children[i].legal_parent = "custody_other"
+  elif not children[i].affidavit_of_parentage:
+    children[i].legal_parent = "both"
+  elif children[i].affidavit_revoked:
+    children[i].legal_parent = "custody_other"
+  elif children[i].marital_birth and not children[i].spouse_excluded_order:
+    children[i].legal_parent = "custody_other"
 ---
 template: how_get_affidavit
 subject: How do I get an Affidavit of Parentage?
@@ -6150,7 +6154,7 @@ code: |
 ---
 event: children[i].rerun_custody_logic
 code: |
-  invalidate("children[i].is_shared_child", "children[i].want_in_custody_case", "children[i].more_info", "children[i].affidavit_of_parentage", "children[i].affidavit_revoked", "children[i].affidavit_revoked", "children[i].not_included_in_case_info", "children[i].marital_birth", "children[i].spouse_excluded_order", "children[i].complete")
+  invalidate("children[i].is_shared_child", "children[i].more_info", "children[i].affidavit_of_parentage", "children[i].affidavit_revoked", "children[i].affidavit_revoked", "children[i].not_included_in_case_info", "children[i].marital_birth", "children[i].spouse_excluded_order", "children[i].complete")
 
   force_gather("children[i].complete")
 ---

@@ -1070,7 +1070,6 @@ review:
         - Gender: ${ child.gender }
         - SSN: ${ child.ssn_last_four }
         - You and ${ other_parties[0] } are **both legal parents.**
-        - You **want a custody order** for this child.
       
       % endfor
       % for child in children:
@@ -1086,10 +1085,6 @@ review:
       % endif
       % if not child.is_shared_child:
         - **Not included** in custody case. *Reason:* they are **not** a shared child with ${ other_parties[0] }.
-      % elif not child.want_in_custody_case:
-        - **Not included** in custody case. *Reason:* you said you **don't want** them in the case.
-      % elif not child.affidavit_of_parentage:
-        - **Not included** in custody case. *Reason:* you and ${ other_parties[0] } did **not** sign an affidavit of parentage.
       % elif child.affidavit_revoked:
         - **Not included** in custody case. *Reason:* affidavit of parentage was revoked. 
       % elif child.marital_birth and not child.spouse_excluded_order:
