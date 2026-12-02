@@ -1710,7 +1710,9 @@ review:
         % endif
         % elif case.status == "dismissed":
         - Custody or parenting time order? **${word(yesno(case.included_custody_PT_order))}**
+        % if case.included_custody_PT_order:
         - Date of custody/PT order: ${case.custody_PT_order_date}
+        % endif
         % endif
         % endif
         % endif
@@ -1734,7 +1736,7 @@ review:
         % if controlling_custody_case == "yes_one":
         - There **is** an existing child support, parenting time, or custody case between you and ${other_parties[0]}.
         % elif controlling_custody_case == "yes_multiple":
-        - There **are** multiple existing child support, parenting time, or custody cases between you and ${other_parties[0]}.   
+        - There are **${controlling_case_number} existing child support, parenting time, or custody cases** between you and ${other_parties[0]}.   
         % else:
         - There is **no** existing child support, parenting time, or custody cases between you and ${other_parties[0]}.  
         % endif
@@ -1810,7 +1812,9 @@ review:
         % endif
         % elif case.status == "dismissed":
         - Custody or parenting time order? **${word(yesno(case.included_custody_PT_order))}**
+        % if case.included_custody_PT_order:
         - Date of custody/PT order: ${case.custody_PT_order_date}
+        % endif
         % endif
       
       % endfor     

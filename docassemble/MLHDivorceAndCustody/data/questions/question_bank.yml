@@ -6716,14 +6716,10 @@ fields:
     field: prior_family_cases.there_is_another
     datatype: yesnoradio
   - note: |
-      NOTE: Answer **Yes** if there are any more:
+      NOTE: Answer **Yes** if there are any:
 
-      % if controlling_custody_case == "yes_multiple":
-      * **existing or dismissed** child support, parenting time, or custody cases; or
-      % else:
-      * **dismissed** child support, parenting time, or custody cases; or
-      % endif
-      * **other family division cases,** including dismissed, ongoing, or stayed (paused) cases, and cases that have ended with an order.
+      * **Dismissed** child support, parenting time, or custody cases; or
+      * **Other family division cases,** including dismissed, ongoing, or stayed (paused) cases, and cases that have ended with an order.
     show if:
       code: |
         tool_ID in ["custody_complaint", "custody_answer"]
