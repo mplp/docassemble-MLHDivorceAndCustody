@@ -5050,9 +5050,7 @@ subquestion: |
   
   **If you did not already add your prior case in the Past Cases section as a case involving custody, parenting time, and child support, please go back and do this.** (Note that a final order in a parentage/paternity case typically includes sections on custody, parenting time, and support.)
   % elif children[i].affidavit_revoked:
-  You said you the affidavit of parentage for ${children[i]} was revoked. This means that you can't use this tool to create a custody complaint for ${children[i].familiar()}. 
-
-  Because of this, ${children[i].familiar()} will not be included in the custody complaint or the order produced by this tool. However, this child will be listed on some of the other custody case forms. If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order. Read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent) for more information.
+  You said you the affidavit of parentage for ${children[i]} was revoked. This indicates that ${word("you") if children[i].bio_parent == "other_party" else other_parties[0]} are **not** a legal parent. If you believe ${children[i].familiar()} should be included in your case for custody, parenting time, and child support, you may want to talk to a lawyer. The forms created by this tool will not include ${children[i].familiar()} as a child in common between you and ${other_parties[0]}.
   % elif children[i].marital_birth and not children[i].spouse_excluded_order:
   % if children[i].bio_parent == "user":
   You said:
@@ -6559,10 +6557,10 @@ fields:
 template: existing_case_meaning
 subject: What do you mean by "existing case"?
 content: |
-  An "existing case" means a case that is:
+  An "existing case" means either:
   
-  * pending (ongoing), or
-  * finished with a final order, and the court has continuing jurisdiction.
+  * a pending (ongoing) case that involves custody, parenting time, or child support, or
+  * a case that finished with a final order involving custody, parenting time, or child support, and the court has continuing jurisdiction.
   
   "Existing case" **does not** include dismissed cases.
 ---
@@ -6823,7 +6821,6 @@ objects:
 ---
 code: |
   if tool_ID == "custody_complaint":
-    prior_family_case_types_ordered.pop("divorce")
     prior_family_case_types_ordered.pop("separate_maintenance")
 
   set_prior_family_case_types = True
@@ -6951,8 +6948,15 @@ fields:
   - "Judge": prior_family_cases[i].judge
     label above field: False
   - What is the nature of this case?: prior_family_cases[i].type
-    code: |
-      prior_family_case_types_ordered
+    choices: 
+      - child_support: 'Child Support'
+      - custody: 'Custody'
+      - divorce: 'Divorce'
+      - guardianship: 'Guardianship'
+      - parental_rights: 'Parental Rights (abuse/neglect)'
+      - paternity: 'Paternity/Parentage'
+      - protection_order: 'Protection Order'
+      - other: 'Other'
   - Describe the nature of this case:: prior_family_cases[i].type_description
     show if:
       variable: prior_family_cases[i].type
