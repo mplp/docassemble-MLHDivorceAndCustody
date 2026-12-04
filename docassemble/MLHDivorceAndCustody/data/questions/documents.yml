@@ -1254,7 +1254,7 @@ attachment:
           False
           % elif prior_family_cases[0].type == "separate_maintenance" and prior_family_cases[0].status == "ended_with_order" and prior_family_cases[0].involved_custody_pt_support and prior_family_cases[0].has_child_support_order:
           True
-          % elif prior_family_cases[0].type not in ["divorce", "separate_maintenance"] and prior_family_cases[0].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[0].has_child_support_order:
+          % elif prior_family_cases[0].type not in ["separate_maintenance"] and prior_family_cases[0].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[0].has_child_support_order:
           True         
           % else:
           False
@@ -1264,7 +1264,7 @@ attachment:
           False
           % elif prior_family_cases[0].type == "separate_maintenance" and prior_family_cases[0].status == "ended_with_order" and prior_family_cases[0].involved_custody_pt_support and prior_family_cases[0].included_custody_PT_order and prior_family_cases[0].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[0].type not in ["divorce", "separate_maintenance"] and prior_family_cases[0].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[0].included_custody_PT_order and prior_family_cases[0].has_current_custody_PT_order:
+          % elif prior_family_cases[0].type not in ["separate_maintenance"] and prior_family_cases[0].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[0].included_custody_PT_order and prior_family_cases[0].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1292,7 +1292,7 @@ attachment:
           False
           % elif prior_family_cases[1].type == "separate_maintenance" and prior_family_cases[1].status == "ended_with_order" and prior_family_cases[1].involved_custody_pt_support and prior_family_cases[1].has_child_support_order:
           True
-          % elif prior_family_cases[1].type not in ["divorce", "separate_maintenance"] and prior_family_cases[1].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[1].has_child_support_order:
+          % elif prior_family_cases[1].type not in ["separate_maintenance"] and prior_family_cases[1].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[1].has_child_support_order:
           True         
           % else:
           False
@@ -1302,7 +1302,7 @@ attachment:
           False
           % elif prior_family_cases[1].type == "separate_maintenance" and prior_family_cases[1].status == "ended_with_order" and prior_family_cases[1].involved_custody_pt_support and prior_family_cases[1].included_custody_PT_order and prior_family_cases[1].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[1].type not in ["divorce", "separate_maintenance"] and prior_family_cases[1].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[1].included_custody_PT_order and prior_family_cases[1].has_current_custody_PT_order:
+          % elif prior_family_cases[1].type not in ["separate_maintenance"] and prior_family_cases[1].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[1].included_custody_PT_order and prior_family_cases[1].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1330,7 +1330,7 @@ attachment:
           False
           % elif prior_family_cases[2].type == "separate_maintenance" and prior_family_cases[2].status == "ended_with_order" and prior_family_cases[2].involved_custody_pt_support and prior_family_cases[2].has_child_support_order:
           True
-          % elif prior_family_cases[2].type not in ["divorce", "separate_maintenance"] and prior_family_cases[2].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[2].has_child_support_order:
+          % elif prior_family_cases[2].type not in ["separate_maintenance"] and prior_family_cases[2].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[2].has_child_support_order:
           True         
           % else:
           False
@@ -1340,7 +1340,7 @@ attachment:
           False
           % elif prior_family_cases[2].type == "separate_maintenance" and prior_family_cases[2].status == "ended_with_order" and prior_family_cases[2].involved_custody_pt_support and prior_family_cases[2].included_custody_PT_order and prior_family_cases[2].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[2].type not in ["divorce", "separate_maintenance"] and prior_family_cases[2].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[2].included_custody_PT_order and prior_family_cases[2].has_current_custody_PT_order:
+          % elif prior_family_cases[2].type not in ["separate_maintenance"] and prior_family_cases[2].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[2].included_custody_PT_order and prior_family_cases[2].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1368,7 +1368,7 @@ attachment:
           False
           % elif prior_family_cases[3].type == "separate_maintenance" and prior_family_cases[3].status == "ended_with_order" and prior_family_cases[3].involved_custody_pt_support and prior_family_cases[3].has_child_support_order:
           True
-          % elif prior_family_cases[3].type not in ["divorce", "separate_maintenance"] and prior_family_cases[3].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[3].has_child_support_order:
+          % elif prior_family_cases[3].type not in ["separate_maintenance"] and prior_family_cases[3].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[3].has_child_support_order:
           True         
           % else:
           False
@@ -1378,7 +1378,7 @@ attachment:
           False
           % elif prior_family_cases[3].type == "separate_maintenance" and prior_family_cases[3].status == "ended_with_order" and prior_family_cases[3].involved_custody_pt_support and prior_family_cases[3].included_custody_PT_order and prior_family_cases[3].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[3].type not in ["divorce", "separate_maintenance"] and prior_family_cases[3].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[3].included_custody_PT_order and prior_family_cases[3].has_current_custody_PT_order:
+          % elif prior_family_cases[3].type not in ["separate_maintenance"] and prior_family_cases[3].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[3].included_custody_PT_order and prior_family_cases[3].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1429,7 +1429,7 @@ attachment:
           False
           % elif prior_family_cases[4].type == "separate_maintenance" and prior_family_cases[4].status == "ended_with_order" and prior_family_cases[4].involved_custody_pt_support and prior_family_cases[4].has_child_support_order:
           True
-          % elif prior_family_cases[4].type not in ["divorce", "separate_maintenance"] and prior_family_cases[4].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[4].has_child_support_order:
+          % elif prior_family_cases[4].type not in ["separate_maintenance"] and prior_family_cases[4].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[4].has_child_support_order:
           True         
           % else:
           False
@@ -1439,7 +1439,7 @@ attachment:
           False
           % elif prior_family_cases[4].type == "separate_maintenance" and prior_family_cases[4].status == "ended_with_order" and prior_family_cases[4].involved_custody_pt_support and prior_family_cases[4].included_custody_PT_order and prior_family_cases[4].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[4].type not in ["divorce", "separate_maintenance"] and prior_family_cases[4].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[4].included_custody_PT_order and prior_family_cases[4].has_current_custody_PT_order:
+          % elif prior_family_cases[4].type not in ["separate_maintenance"] and prior_family_cases[4].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[4].included_custody_PT_order and prior_family_cases[4].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1467,7 +1467,7 @@ attachment:
           False
           % elif prior_family_cases[5].type == "separate_maintenance" and prior_family_cases[5].status == "ended_with_order" and prior_family_cases[5].involved_custody_pt_support and prior_family_cases[5].has_child_support_order:
           True
-          % elif prior_family_cases[5].type not in ["divorce", "separate_maintenance"] and prior_family_cases[5].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[5].has_child_support_order:
+          % elif prior_family_cases[5].type not in ["separate_maintenance"] and prior_family_cases[5].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[5].has_child_support_order:
           True         
           % else:
           False
@@ -1477,7 +1477,7 @@ attachment:
           False
           % elif prior_family_cases[5].type == "separate_maintenance" and prior_family_cases[5].status == "ended_with_order" and prior_family_cases[5].involved_custody_pt_support and prior_family_cases[5].included_custody_PT_order and prior_family_cases[5].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[5].type not in ["divorce", "separate_maintenance"] and prior_family_cases[5].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[5].included_custody_PT_order and prior_family_cases[5].has_current_custody_PT_order:
+          % elif prior_family_cases[5].type not in ["separate_maintenance"] and prior_family_cases[5].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[5].included_custody_PT_order and prior_family_cases[5].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1505,7 +1505,7 @@ attachment:
           False
           % elif prior_family_cases[6].type == "separate_maintenance" and prior_family_cases[6].status == "ended_with_order" and prior_family_cases[6].involved_custody_pt_support and prior_family_cases[6].has_child_support_order:
           True
-          % elif prior_family_cases[6].type not in ["divorce", "separate_maintenance"] and prior_family_cases[6].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[6].has_child_support_order:
+          % elif prior_family_cases[6].type not in ["separate_maintenance"] and prior_family_cases[6].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[6].has_child_support_order:
           True         
           % else:
           False
@@ -1515,7 +1515,7 @@ attachment:
           False
           % elif prior_family_cases[6].type == "separate_maintenance" and prior_family_cases[6].status == "ended_with_order" and prior_family_cases[6].involved_custody_pt_support and prior_family_cases[6].included_custody_PT_order and prior_family_cases[6].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[6].type not in ["divorce", "separate_maintenance"] and prior_family_cases[6].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[6].included_custody_PT_order and prior_family_cases[6].has_current_custody_PT_order:
+          % elif prior_family_cases[6].type not in ["separate_maintenance"] and prior_family_cases[6].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[6].included_custody_PT_order and prior_family_cases[6].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1543,7 +1543,7 @@ attachment:
           False
           % elif prior_family_cases[7].type == "separate_maintenance" and prior_family_cases[7].status == "ended_with_order" and prior_family_cases[7].involved_custody_pt_support and prior_family_cases[7].has_child_support_order:
           True
-          % elif prior_family_cases[7].type not in ["divorce", "separate_maintenance"] and prior_family_cases[7].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[7].has_child_support_order:
+          % elif prior_family_cases[7].type not in ["separate_maintenance"] and prior_family_cases[7].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[7].has_child_support_order:
           True         
           % else:
           False
@@ -1553,7 +1553,7 @@ attachment:
           False
           % elif prior_family_cases[7].type == "separate_maintenance" and prior_family_cases[7].status == "ended_with_order" and prior_family_cases[7].involved_custody_pt_support and prior_family_cases[7].included_custody_PT_order and prior_family_cases[7].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[7].type not in ["divorce", "separate_maintenance"] and prior_family_cases[7].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[7].included_custody_PT_order and prior_family_cases[7].has_current_custody_PT_order:
+          % elif prior_family_cases[7].type not in ["separate_maintenance"] and prior_family_cases[7].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[7].included_custody_PT_order and prior_family_cases[7].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1604,7 +1604,7 @@ attachment:
           False
           % elif prior_family_cases[8].type == "separate_maintenance" and prior_family_cases[8].status == "ended_with_order" and prior_family_cases[8].involved_custody_pt_support and prior_family_cases[8].has_child_support_order:
           True
-          % elif prior_family_cases[8].type not in ["divorce", "separate_maintenance"] and prior_family_cases[8].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[8].has_child_support_order:
+          % elif prior_family_cases[8].type not in ["separate_maintenance"] and prior_family_cases[8].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[8].has_child_support_order:
           True         
           % else:
           False
@@ -1614,7 +1614,7 @@ attachment:
           False
           % elif prior_family_cases[8].type == "separate_maintenance" and prior_family_cases[8].status == "ended_with_order" and prior_family_cases[8].involved_custody_pt_support and prior_family_cases[8].included_custody_PT_order and prior_family_cases[8].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[8].type not in ["divorce", "separate_maintenance"] and prior_family_cases[8].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[8].included_custody_PT_order and prior_family_cases[8].has_current_custody_PT_order:
+          % elif prior_family_cases[8].type not in ["separate_maintenance"] and prior_family_cases[8].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[8].included_custody_PT_order and prior_family_cases[8].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1642,7 +1642,7 @@ attachment:
           False
           % elif prior_family_cases[9].type == "separate_maintenance" and prior_family_cases[9].status == "ended_with_order" and prior_family_cases[9].involved_custody_pt_support and prior_family_cases[9].has_child_support_order:
           True
-          % elif prior_family_cases[9].type not in ["divorce", "separate_maintenance"] and prior_family_cases[9].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[9].has_child_support_order:
+          % elif prior_family_cases[9].type not in ["separate_maintenance"] and prior_family_cases[9].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[9].has_child_support_order:
           True         
           % else:
           False
@@ -1652,7 +1652,7 @@ attachment:
           False
           % elif prior_family_cases[9].type == "separate_maintenance" and prior_family_cases[9].status == "ended_with_order" and prior_family_cases[9].involved_custody_pt_support and prior_family_cases[9].included_custody_PT_order and prior_family_cases[9].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[9].type not in ["divorce", "separate_maintenance"] and prior_family_cases[9].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[9].included_custody_PT_order and prior_family_cases[9].has_current_custody_PT_order:
+          % elif prior_family_cases[9].type not in ["separate_maintenance"] and prior_family_cases[9].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[9].included_custody_PT_order and prior_family_cases[9].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1680,7 +1680,7 @@ attachment:
           False
           % elif prior_family_cases[10].type == "separate_maintenance" and prior_family_cases[10].status == "ended_with_order" and prior_family_cases[10].involved_custody_pt_support and prior_family_cases[10].has_child_support_order:
           True
-          % elif prior_family_cases[10].type not in ["divorce", "separate_maintenance"] and prior_family_cases[10].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[10].has_child_support_order:
+          % elif prior_family_cases[10].type not in ["separate_maintenance"] and prior_family_cases[10].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[10].has_child_support_order:
           True         
           % else:
           False
@@ -1690,7 +1690,7 @@ attachment:
           False
           % elif prior_family_cases[10].type == "separate_maintenance" and prior_family_cases[10].status == "ended_with_order" and prior_family_cases[10].involved_custody_pt_support and prior_family_cases[10].included_custody_PT_order and prior_family_cases[10].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[10].type not in ["divorce", "separate_maintenance"] and prior_family_cases[10].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[10].included_custody_PT_order and prior_family_cases[10].has_current_custody_PT_order:
+          % elif prior_family_cases[10].type not in ["separate_maintenance"] and prior_family_cases[10].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[10].included_custody_PT_order and prior_family_cases[10].has_current_custody_PT_order:
           True         
           % else:
           False
@@ -1718,7 +1718,7 @@ attachment:
           False
           % elif prior_family_cases[11].type == "separate_maintenance" and prior_family_cases[11].status == "ended_with_order" and prior_family_cases[11].involved_custody_pt_support and prior_family_cases[11].has_child_support_order:
           True
-          % elif prior_family_cases[11].type not in ["divorce", "separate_maintenance"] and prior_family_cases[11].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[11].has_child_support_order:
+          % elif prior_family_cases[11].type not in ["separate_maintenance"] and prior_family_cases[11].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[11].has_child_support_order:
           True         
           % else:
           False
@@ -1728,7 +1728,7 @@ attachment:
           False
           % elif prior_family_cases[11].type == "separate_maintenance" and prior_family_cases[11].status == "ended_with_order" and prior_family_cases[11].involved_custody_pt_support and prior_family_cases[11].included_custody_PT_order and prior_family_cases[11].has_current_custody_PT_order:
           True
-          % elif prior_family_cases[11].type not in ["divorce", "separate_maintenance"] and prior_family_cases[11].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[11].included_custody_PT_order and prior_family_cases[11].has_current_custody_PT_order:
+          % elif prior_family_cases[11].type not in ["separate_maintenance"] and prior_family_cases[11].status in ["ended_with_order", "stayed", "pending"] and prior_family_cases[11].included_custody_PT_order and prior_family_cases[11].has_current_custody_PT_order:
           True         
           % else:
           False

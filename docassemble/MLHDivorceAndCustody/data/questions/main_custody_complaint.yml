@@ -89,7 +89,8 @@ code: |
     if not marriage.have_experienced_domestic_violence_continue:
       exit_general
  
-  advance_warnings
+  if not custody_children_entry_screener:
+    children_screener_exit
 
   nav.set_section("signpost_parent_basics")
 

@@ -350,6 +350,24 @@ action buttons:
     icon: right-from-bracket
 ---
 if: tool_ID == "custody_complaint"
+id: children_screener_exit
+event: children_screener_exit
+question: |
+  Sorry, you cannot use this tool
+subquestion: |
+  We're sorry, you can't use this tool to make custody forms unless all of the statements on the previous screen are true for at least one of your children.
+
+  ${MLH_GUIDE_FULL}
+
+  If you think you made a mistake, tap **Undo** and change the answer to this question.
+action buttons:
+  - label: Exit
+    action: https://michiganlegalhelp.org/resources/family
+    new window: True
+    color: danger
+    icon: right-from-bracket
+---
+if: tool_ID == "custody_complaint"
 id: custody_no_applicable_kids_exit
 event: custody_no_applicable_kids_exit
 question: |
@@ -840,20 +858,21 @@ content: |
   Please return to use this tool when you have determined if ${OP_label} is currently on active military duty. 
 ---
 id: advance_warnings
-continue button field: advance_warnings
 question: Requirements for a Michigan custody case
 subquestion: |
-  To use our forms to start a Michigan custody case:
+  Do you have at least one child younger than 18 years old for whom **ALL** of the following statements are true:
   
-  * the child must have lived for 6 months (or since birth) in Michigan, 
-  * there must be a signed Affidvait of Parentage for that child,
-  * there must **not** be an existing child support, parenting time, or custody case involving the child,
-  * the child must **not** have lived with a legal custodian, other than a parent, during the past five years (for example, because of a child protective services case, a minor guardianship, or a third-party custody order), and
-  * there must **not** be any other adults (besides you and the other parent) who may have a legal right to custody or parenting time.
-
-  We'll ask specifically about these things later on in this tool.
-  
-  You may want to **stop now and speak with a lawyer** if any of the things listed above could be an issue in your case. ${MLH_GUIDE_FULL}
+  * The child has lived for 6 consecutive months (or since birth) in Michigan,
+  * There is a signed Affidavit of Parentage for the child,
+  * The child does **not** have an existing court case involving custody, parenting time, or child support
+  * The child lives with one or both parents, and
+  * There are no other adults (besides you and the other parent) who may have a legal right to custody and parenting time.
+fields: 
+  - Do you have at least one child younger than 18 years old for whom **ALL** of the statements above are true?: custody_children_entry_screener
+    input type: radio
+    choices:
+      - "Yes, all the statements above are true about at least one child.": True
+      - No. There is no child who meets all of those requirements.: False
 ---
 id: need temp order
 question: Need a temporary order to secure marital property?
@@ -5050,7 +5069,9 @@ subquestion: |
   
   **If you did not already add your prior case in the Past Cases section as a case involving custody, parenting time, and child support, please go back and do this.** (Note that a final order in a parentage/paternity case typically includes sections on custody, parenting time, and support.)
   % elif children[i].affidavit_revoked:
-  You said you the affidavit of parentage for ${children[i]} was revoked. This indicates that ${word("you") if children[i].bio_parent == "other_party" else other_parties[0]} are **not** a legal parent. If you believe ${children[i].familiar()} should be included in your case for custody, parenting time, and child support, you may want to talk to a lawyer. The forms created by this tool will not include ${children[i].familiar()} as a child in common between you and ${other_parties[0]}.
+  You said the affidavit of parentage for ${children[i]} was revoked. This indicates that ${word("you are") if children[i].bio_parent == "other_party" else word(other_parties[0]) + word(" is")} **not** a legal parent. 
+  
+  If you believe ${children[i].familiar()} should be included in your case for custody, parenting time, and child support, you may want to talk to a lawyer. The forms created by this tool will not include ${children[i].familiar()} as a child in common between you and ${other_parties[0]}.
   % elif children[i].marital_birth and not children[i].spouse_excluded_order:
   % if children[i].bio_parent == "user":
   You said:
@@ -5064,7 +5085,7 @@ subquestion: |
   * their spouse's parentage has not been revoked.
   % endif 
   
-  Because of this, ${children[i].familiar()} will not be included in the custody complaint or the order produced by this tool. However, this child will be listed on some of the other custody case forms. If you and the other party are both the child's biological parents, you have to establish parentage before you can ask the court for a custody order. Read [How to Become a Legal Parent](https://michiganlegalhelp.org/resources/family/how-become-legal-parent) for more information.
+  This indicates that ${word("you are") if children[i].bio_parent == "other_party" else word(other_parties[0]) + word(" is")} **not** a legal parent. If you believe ${children[i].familiar()} should be included in your case for custody, parenting time, and child support, you may want to talk to a lawyer. The forms created by this tool will not include ${children[i].familiar()} as a child in common between you and ${other_parties[0]}.
   % endif
 validation code: |
   if not children[i].is_shared_child:
@@ -6949,14 +6970,14 @@ fields:
     label above field: False
   - What is the nature of this case?: prior_family_cases[i].type
     choices: 
-      - child_support: 'Child Support'
-      - custody: 'Custody'
-      - divorce: 'Divorce'
-      - guardianship: 'Guardianship'
-      - parental_rights: 'Parental Rights (abuse/neglect)'
-      - paternity: 'Paternity/Parentage'
-      - protection_order: 'Protection Order'
-      - other: 'Other'
+      - Child Support: child_support
+      - Custody: custody
+      - Divorce: divorce
+      - Guardianship: guardianship
+      - Parental Rights (abuse/neglect): parental_rights
+      - Paternity/Parentage: paternity
+      - Protection Order: protection_order
+      - Other: other
   - Describe the nature of this case:: prior_family_cases[i].type_description
     show if:
       variable: prior_family_cases[i].type
@@ -6966,25 +6987,34 @@ fields:
     choices:
       - "The case is still ongoing. (There is **no** order or judgment resolving all the issues.)": False
       - "The case is over. (There is an order resolving all the issues.)": True
+    js show if: |
+      val("prior_family_cases[i].type") !== "divorce"
   - 'Has the case been **{stayed}?**': prior_family_cases[i].status
     datatype: radio
     choices:
       - "Yes, the case is stayed.": stayed
       - "No.": pending
     js show if: |
-      val("prior_family_cases[i].resolved") === false
+      val("prior_family_cases[i].type") !== "divorce" && val("prior_family_cases[i].resolved") === false
+  - note: |
+      **Note:** We assume the divorce case ended with a final order. If a divorce case with the other parent is ongoing, you cannot start a custody case. If the case was dismissed, it should not be included as an "existing" case.
+    js show if: |
+      val("prior_family_cases[i].type") === "divorce"
 validation code: |
   prior_family_cases[i].country = "US"
   prior_family_cases[i].state = "MI"
   prior_family_cases[i].county = controlling_custody_case_county  
   prior_family_cases[i].in_tribal_court = False
+
+  if prior_family_cases[i].type == "divorce":
+    prior_family_cases[i].resolved = "True"
   
   if prior_family_cases[i].resolved:
     prior_family_cases[i].status = "ended_with_order"
 ---
 # LHI "Prior Family Cases DLG" (start at row 108)
 id: prior family divorce case or order additional info
-if: tool_ID != "JOD_only" and there_are_marital_children and prior_family_cases[i].type == "divorce"
+if: tool_ID in ["divorce_complaint", "divorce_answer"] and there_are_marital_children and prior_family_cases[i].type == "divorce"
 question: ${ capitalize(ordinal(i)) } **family division** case or order
 subquestion: |
   These questions are about "${ prior_family_cases[i].title }", the Divorce case in 
@@ -7017,6 +7047,7 @@ validation code: |
   
   if tool_ID in ["divorce_complaint", "JOD_only"]:
     prior_family_cases[i].has_current_custody_PT_order = False
+    prior_family_cases[i].has_child_support_order = False
     prior_family_cases[i].potential_jurisdiction_problem = False
   # per Jan 2026 emails w/ AB, assume there are no custody/PT orders in effect from past divorce case
 ---
@@ -7116,7 +7147,7 @@ subquestion: |
 ---
 # LHI "Prior Family Cases DLG" (start at row 132)
 id: other prior family case or order additional info (completed case)
-if: tool_ID != "JOD_only" and there_are_marital_children and prior_family_cases[i].type not in ["divorce", "separate_maintenance"] and prior_family_cases[i].status == "ended_with_order"
+if: there_are_marital_children and prior_family_cases[i].status == "ended_with_order" and ((tool_ID == "custody_complaint") or (tool_ID in ["divorce_complaint", "divorce_answer"] and prior_family_cases[i].type not in ["divorce", "separate_maintenance"]))
 question: |
   % if tool_ID == "custody_complaint" and controlling_custody_case in ["yes_one", "yes_multiple"] and i == 0:
   Orders in the case
@@ -7155,9 +7186,10 @@ validation code: |
   else:
     prior_family_cases[i].add_to_MC416_4 = prior_family_cases[i].included_custody_PT_order
 
+  if not prior_family_cases[i].included_custody_PT_order:
+    prior_family_cases[i].has_current_custody_PT_order = False
+
   if tool_ID in ["divorce_complaint", "JOD_only"]:
-    if not prior_family_cases[i].included_custody_PT_order:
-      prior_family_cases[i].has_current_custody_PT_order = False
     if prior_family_cases[i].has_current_custody_PT_order and (prior_family_cases[i].country != "US" or prior_family_cases[i].state != "MI" or prior_family_cases[i].in_tribal_court):
       prior_family_cases[i].potential_jurisdiction_problem = True
     else:
@@ -7203,9 +7235,10 @@ fields:
 validation code: |
   prior_family_cases[i].add_to_MC416_4 = prior_family_cases[i].included_custody_PT_order
 
+  if not prior_family_cases[i].included_custody_PT_order:
+    prior_family_cases[i].has_current_custody_PT_order = False
+
   if tool_ID in ["divorce_complaint", "JOD_only"]:
-    if not prior_family_cases[i].included_custody_PT_order:
-      prior_family_cases[i].has_current_custody_PT_order = False
     if prior_family_cases[i].has_current_custody_PT_order and (prior_family_cases[i].country != "US" or prior_family_cases[i].state != "MI" or prior_family_cases[i].in_tribal_court):
       prior_family_cases[i].potential_jurisdiction_problem = True
     else:
@@ -7213,7 +7246,7 @@ validation code: |
 ---
 # LHI "Prior Family Cases DLG" (start at row 151)
 id: other prior family case or order additional info (dismissed)
-if: tool_ID != "JOD_only" and there_are_marital_children and prior_family_cases[i].type not in ["divorce", "separate_maintenance"] and prior_family_cases[i].status == "dismissed"
+if: there_are_marital_children and prior_family_cases[i].status == "dismissed" and ((tool_ID == "custody_complaint") or (tool_ID in ["divorce_complaint", "divorce_answer"] and prior_family_cases[i].type not in ["divorce", "separate_maintenance"]))
 question: |
   % if tool_ID == "custody_complaint" and controlling_custody_case in ["yes_one", "yes_multiple"] and i == 0:
   Orders in the case
@@ -7243,8 +7276,9 @@ fields:
 validation code: |
   prior_family_cases[i].add_to_MC416_4 = prior_family_cases[i].included_custody_PT_order
 
+  prior_family_cases[i].has_current_custody_PT_order = False
+  
   if tool_ID in ["divorce_complaint", "JOD_only"]:
-    prior_family_cases[i].has_current_custody_PT_order = False
     prior_family_cases[i].potential_jurisdiction_problem = False
 ---
 # --------------------------------------------------------------------
@@ -8816,3 +8850,13 @@ code: |
   
   
   court_info_revamp_compatibility = True
+---
+# this is for back compatibility with the December 2026 change in assumptions about whether there are current custody/PT/support orders from a former divorce case. Should be able to delete this in a year or so.
+id: prior_divorce_logic_update_compatibility
+code: |
+  for case in prior_family_cases:
+    if case.type == "divorce":
+      case.has_child_support_order = False
+  
+  
+  prior_divorce_logic_update_compatibility = True
