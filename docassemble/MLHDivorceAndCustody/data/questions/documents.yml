@@ -1231,6 +1231,7 @@ attachment:
       #- judge_name:
       - plaintiffs0_name_full: ${plaintiffs[0].name_full()}
       - defendants0_name_full: ${defendants[0].name_full()}
+      #- in_the_matter_of: 
       - family_cases0_court_same: ${True if prior_family_cases[0].country == "US" and prior_family_cases[0].state == "MI" and not prior_family_cases[0].in_tribal_court and the_court.address.county == prior_family_cases[0].county else False}
       - family_cases0_court_other: ${False if prior_family_cases[0].country == "US" and prior_family_cases[0].state == "MI" and not prior_family_cases[0].in_tribal_court and the_court.address.county == prior_family_cases[0].county else True}
       - family_cases0_court_name_number_county_state: |
