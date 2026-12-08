@@ -1625,7 +1625,7 @@ review:
       % if tool_ID == "JOD_only":
       ### Custody or support cases
       % else:
-      ### Family division cases?
+      ### Family division cases:
       % endif
       
       % if tool_ID == "JOD_only":
