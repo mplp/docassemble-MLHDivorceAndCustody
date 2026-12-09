@@ -7883,6 +7883,8 @@ code: |
     pa_received = True
   else:
     pa_received = False
+depends on:
+  - pa_status
 ---
 code: |
   insert_mc_97 = False
