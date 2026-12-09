@@ -385,6 +385,7 @@ review:
         - insert_mc_97a
       - recompute:
         - interview_order_user_income
+        - pa_received
     button: |
       ### Your public assistance based on having low income
         - ${ word("not answered") if pa_status == None else word("Applied, but not yet getting anything") if pa_status == "applied" else word("Currently getting assistance") if pa_status == "gets_assistance" else word("No active assistance or application") if pa_status == "none" else word("unknown") }
