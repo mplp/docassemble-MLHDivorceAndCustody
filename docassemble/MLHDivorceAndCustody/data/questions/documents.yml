@@ -558,7 +558,7 @@ attachment:
           % endif
           ${ plaintiffs[0].address.line_one() }
           ${ plaintiffs[0].address.line_two() }
-          ${ word("Does not have phone") if plaintiffs[0].no_phone_number else phone_number_formatted(plaintiffs[0].phone_number) }
+          ${ word("Does not have phone") if plaintiffs[0].no_phone_number and user_ask_role == "plaintiff" else word("Unknown phone") if plaintiffs[0].no_phone_number and user_ask_role == "defendant" else phone_number_formatted(plaintiffs[0].phone_number) }
           % if defined("plaintiffs[0].email"):
           ${ plaintiffs[0].email }
           % endif
@@ -566,7 +566,7 @@ attachment:
           ${ defendants[0].name_full() }
           ${ defendants[0].address.line_one() }
           ${ defendants[0].address.line_two() }
-          ${ word("Unknown phone") if defendants[0].no_phone_number else phone_number_formatted(defendants[0].phone_number) }
+          ${ word("Unknown phone") if defendants[0].no_phone_number and user_ask_role == "plaintiff" else word("Does not have phone") if defendants[0].no_phone_number and user_ask_role == "defendant" else phone_number_formatted(defendants[0].phone_number) }
           % if defined("defendants[0].email"):
           ${ defendants[0].email }
           % endif
@@ -651,7 +651,7 @@ attachment:
           % endif
           ${ plaintiffs[0].address.line_one() }
           ${ plaintiffs[0].address.line_two() }
-          ${ word("Does not have phone") if plaintiffs[0].no_phone_number else phone_number_formatted(plaintiffs[0].phone_number) }
+          ${ word("Does not have phone") if plaintiffs[0].no_phone_number and user_ask_role == "plaintiff" else word("Unknown phone") if plaintiffs[0].no_phone_number and user_ask_role == "defendant" else phone_number_formatted(plaintiffs[0].phone_number) }
           % if defined("plaintiffs[0].email"):
           ${ plaintiffs[0].email }
           % endif
@@ -659,7 +659,7 @@ attachment:
           ${ defendants[0].name_full() }
           ${ defendants[0].address.line_one() }
           ${ defendants[0].address.line_two() }
-          ${ word("Unknown phone") if defendants[0].no_phone_number else phone_number_formatted(defendants[0].phone_number) }
+          ${ word("Unknown phone") if defendants[0].no_phone_number and user_ask_role == "plaintiff" else word("Does not have phone") if defendants[0].no_phone_number and user_ask_role == "defendant" else phone_number_formatted(defendants[0].phone_number) }
           % if defined("defendants[0].email"):
           ${ defendants[0].email }
           % endif
