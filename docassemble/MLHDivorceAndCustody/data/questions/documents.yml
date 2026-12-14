@@ -548,11 +548,28 @@ attachment:
     fields:
       - trial_court: ${ the_court.number }
       - trial_court_county: ${ the_court.address.county.upper() }
-      - case_number: ${ docket_number }
+      - case_number__1: ${ docket_number }
       - trial_court_address_on_one_line: ${ the_court.address.on_one_line() }
       - trial_court_phone_number: ${ the_court.phone }
-      - plaintiff: ${ plaintiffs[0].name_full() }
-      - defendant: ${ defendants[0].name_full() }
+      - plaintiff_block: |
+          ${ plaintiffs[0].name_full() }
+          % if user_ask_role == "plaintiff" and confidential_contact_info_yn:
+          Confidential/alternative address:
+          % endif
+          ${ plaintiffs[0].address.line_one() }
+          ${ plaintiffs[0].address.line_two() }
+          ${ word("Does not have phone") if plaintiffs[0].no_phone_number else phone_number_formatted(plaintiffs[0].phone_number) }
+          % if defined("plaintiffs[0].email"):
+          ${ plaintiffs[0].email }
+          % endif
+      - defendant_block: |
+          ${ defendants[0].name_full() }
+          ${ defendants[0].address.line_one() }
+          ${ defendants[0].address.line_two() }
+          ${ word("Unknown phone") if defendants[0].no_phone_number else phone_number_formatted(defendants[0].phone_number) }
+          % if defined("defendants[0].email"):
+          ${ defendants[0].email }
+          % endif
       - plaintiff_previous_name: |
           % if users[0].has_previous_name:
           ${ users[0].previous_first_name + " " + users[0].previous_middle_name + " " + users[0].previous_last_name }
@@ -565,6 +582,18 @@ attachment:
           % else:
           ${ other_parties[0].name_full() }
           % endif
+      - plaintiffs_attorney_block: |
+          Self-represented
+      - defendants_attorney_block: |
+          % if defendants[0].has_attorney:
+          ${ defendants[0].attorney.name_full() }
+          % if showifdef("defendants[0].attorney.bar_number"):
+          ${ defendants[0].attorney.bar_number }
+          % endif
+          ${ defendants[0].attorney.address.line_one() }
+          ${ defendants[0].attorney.address.line_two() }
+          ${ phone_number_formatted(defendants[0].attorney.phone_number) if showifdef("defendants[0].attorney.phone_number") else "" }
+          % endif
       - marriage_date: ${ marriage.date }
       - marriage_location: |
           ${ marriage.address.city + ", " + (marriage.address.county + " County, " if marriage.address.country == "US" and hasattr(marriage.address, "county") and marriage.address.county else "") + (state_name(marriage.address.state) if marriage.address.country == "US" else country_name(marriage.address.country)) }
@@ -576,6 +605,7 @@ attachment:
       - marriage_debts_or_property_agreement: ${ (marriage.personal_property_acquired or marriage.debts.any or marriage.real_property.there_are_any or marriage.vehicles.any or (marriage.have_pension_retirement and marriage.pension_contributions_made)) and not ((marriage.personal_property_acquired and not marriage.personal_property_division_agreement) or (marriage.debts.any and ((not marriage.debts.pay_debts_in_own_names and not marriage.debts.agree_responsibility_debts_own_name) or (marriage.debts.any_in_both_names and not marriage.debts.agree_responsibility_debts_both_names))) or (marriage.real_property.there_are_any and len(marriage.real_property.filter(agree=False)) > 0) or (marriage.vehicles.any and not marriage.vehicles.keep_own and len(marriage.vehicles.filter(agree=False)) > 0) or (marriage.have_pension_retirement and marriage.pension_contributions_made and not marriage.pension_retirement_accounts_keep_own)) }
       - no_spousal_support_needed: ${ not user_wants_post_divorce_support }
       - spousal_support_needed: ${ user_wants_post_divorce_support }
+      - case_number__2: ${ docket_number }
       - request_equitable_division: ${ (marriage.personal_property_acquired and not marriage.personal_property_division_agreement) or (marriage.debts.any and ((not marriage.debts.pay_debts_in_own_names and not marriage.debts.agree_responsibility_debts_own_name) or (marriage.debts.any_in_both_names and not marriage.debts.agree_responsibility_debts_both_names))) or (marriage.real_property.there_are_any and len(marriage.real_property.filter(agree=False)) > 0) or (marriage.vehicles.any and not marriage.vehicles.keep_own and len(marriage.vehicles.filter(agree=False)) > 0) or (marriage.have_pension_retirement and marriage.pension_contributions_made and not marriage.pension_retirement_accounts_keep_own) }
       - request_last_name_change: ${ users[0].new_last_name_yn }
       - new_last_name: ${ users[0].new_last_name }
@@ -614,8 +644,25 @@ attachment:
       - case_number__2: ${ docket_number }
       - trial_court_address_on_one_line: ${ the_court.address.on_one_line() }
       - trial_court_phone_number: ${ the_court.phone }
-      - plaintiff: ${ plaintiffs[0].name_full() }
-      - defendant: ${ defendants[0].name_full() }
+      - plaintiff_block: |
+          ${ plaintiffs[0].name_full() }
+          % if user_ask_role == "plaintiff" and confidential_contact_info_yn:
+          Confidential/alternative address:
+          % endif
+          ${ plaintiffs[0].address.line_one() }
+          ${ plaintiffs[0].address.line_two() }
+          ${ word("Does not have phone") if plaintiffs[0].no_phone_number else phone_number_formatted(plaintiffs[0].phone_number) }
+          % if defined("plaintiffs[0].email"):
+          ${ plaintiffs[0].email }
+          % endif
+      - defendant_block: |
+          ${ defendants[0].name_full() }
+          ${ defendants[0].address.line_one() }
+          ${ defendants[0].address.line_two() }
+          ${ word("Unknown phone") if defendants[0].no_phone_number else phone_number_formatted(defendants[0].phone_number) }
+          % if defined("defendants[0].email"):
+          ${ defendants[0].email }
+          % endif
       - plaintiff_previous_name: |
           % if users[0].has_previous_name:
           ${ users[0].previous_first_name + " " + users[0].previous_middle_name + " " + users[0].previous_last_name }
@@ -627,6 +674,18 @@ attachment:
           ${ other_parties[0].previous_first_name + " " + other_parties[0].previous_middle_name + " " + other_parties[0].previous_last_name }
           % else:
           ${ other_parties[0].name_full() }
+          % endif
+      - plaintiffs_attorney_block: |
+          Self-represented
+      - defendants_attorney_block: |
+          % if defendants[0].has_attorney:
+          ${ defendants[0].attorney.name_full() }
+          % if showifdef("defendants[0].attorney.bar_number"):
+          ${ defendants[0].attorney.bar_number }
+          % endif
+          ${ defendants[0].attorney.address.line_one() }
+          ${ defendants[0].attorney.address.line_two() }
+          ${ phone_number_formatted(defendants[0].attorney.phone_number) if showifdef("defendants[0].attorney.phone_number") else "" }
           % endif
       - marriage_date: ${ marriage.date }
       - marriage_location: |
@@ -913,12 +972,29 @@ attachment:
     fields:
       - trial_court: ${ the_court.number }
       - trial_court_county: ${ the_court.address.county.upper() }
-      - case_number: ${ docket_number }
+      - case_number__1: ${ docket_number }
       - trial_court_address_on_one_line: ${ the_court.address.on_one_line() }
       - trial_court_phone_number: ${ the_court.phone }
       - judge_name: ${ word("Judge ") + word(divorce_judge) }
-      - plaintiff: ${ other_parties[0].name_full() }
-      - defendant: ${ users[0].name_full() }
+      - plaintiff_block: |
+          ${ other_parties[0].name_full() }
+          ${ other_parties[0].address.line_one() }
+          ${ other_parties[0].address.line_two() }
+          ${ word("Unknown phone") if other_parties[0].no_phone_number else phone_number_formatted(other_parties[0].phone_number) }
+          % if defined("other_parties[0].email"):
+          ${ other_parties[0].email }
+          % endif
+      - defendant_block: |
+          ${ users[0].name_full() }
+          % if user_ask_role == "defendant" and confidential_contact_info_yn:
+          Confidential/alternative address:
+          % endif
+          ${ users[0].address.line_one() }
+          ${ users[0].address.line_two() }
+          ${ word("Does not have phone") if users[0].no_phone_number else phone_number_formatted(users[0].phone_number) }
+          % if defined("users[0].email"):
+          ${ users[0].email }
+          % endif
       - plaintiff_previous_name: |
           % if other_parties[0].has_previous_name:
           ${ other_parties[0].previous_first_name + " " + other_parties[0].previous_middle_name + " " + other_parties[0].previous_last_name }
@@ -931,6 +1007,18 @@ attachment:
           % else:
           ${ users[0].name_full() }
           % endif
+      - plaintiffs_attorney_block: |
+          % if other_parties[0].has_attorney:
+          ${ other_parties[0].attorney.name_full() }
+          % if showifdef("other_parties[0].attorney.bar_number"):
+          ${ other_parties[0].attorney.bar_number }
+          % endif
+          ${ other_parties[0].attorney.address.line_one() }
+          ${ other_parties[0].attorney.address.line_two() }
+          ${ phone_number_formatted(other_parties[0].attorney.phone_number) if showifdef("other_parties[0].attorney.phone_number") else "" }
+          % endif
+      - defendants_attorney_block: |
+          Self-represented
       - marriage_date: ${ marriage.date }
       - marriage_location: |
           ${ marriage.address.city + ", " + (marriage.address.county + " County, " if marriage.address.country == "US" and hasattr(marriage.address, "county") and marriage.address.county else "") + (state_name(marriage.address.state) if marriage.address.country == "US" else country_name(marriage.address.country)) }
@@ -953,6 +1041,7 @@ attachment:
       - marriage_debts_or_property_agreement: ${ (marriage.personal_property_acquired or marriage.debts.any or marriage.real_property.there_are_any or (marriage.have_pension_retirement and marriage.pension_contributions_made)) and not ((marriage.personal_property_acquired and not marriage.personal_property_division_agreement) or (marriage.debts.any and ((not marriage.debts.pay_debts_in_own_names and not marriage.debts.agree_responsibility_debts_own_name) or (marriage.debts.any_in_both_names and not marriage.debts.agree_responsibility_debts_both_names))) or (marriage.real_property.there_are_any and not marriage.real_property_all_agreed) or (marriage.have_pension_retirement and marriage.pension_contributions_made and not marriage.pension_retirement_accounts_keep_own)) }
       - no_spousal_support_needed: ${ not user_wants_post_divorce_support }
       - spousal_support_needed: ${ user_wants_post_divorce_support }
+      - case_number__2: ${ docket_number }
       - request_equitable_division: ${ (marriage.personal_property_acquired and not marriage.personal_property_division_agreement) or (marriage.debts.any and ((not marriage.debts.pay_debts_in_own_names and not marriage.debts.agree_responsibility_debts_own_name) or (marriage.debts.any_in_both_names and not marriage.debts.agree_responsibility_debts_both_names))) or (marriage.real_property.there_are_any and not marriage.real_property_all_agreed) or (marriage.have_pension_retirement and marriage.pension_contributions_made and not marriage.pension_retirement_accounts_keep_own) }
       - request_last_name_change: ${ users[0].new_last_name_yn }
       - new_last_name: ${ users[0].new_last_name }
@@ -992,8 +1081,25 @@ attachment:
       - trial_court_address_on_one_line: ${ the_court.address.on_one_line() }
       - trial_court_phone_number: ${ the_court.phone }
       - judge_name: ${ word("Judge ") + word(divorce_judge) }
-      - plaintiff: ${ other_parties[0].name_full() }
-      - defendant: ${ users[0].name_full() }
+      - plaintiff_block: |
+          ${ other_parties[0].name_full() }
+          ${ other_parties[0].address.line_one() }
+          ${ other_parties[0].address.line_two() }
+          ${ word("Unknown phone") if other_parties[0].no_phone_number else phone_number_formatted(other_parties[0].phone_number) }
+          % if defined("other_parties[0].email"):
+          ${ other_parties[0].email }
+          % endif
+      - defendant_block: |
+          ${ users[0].name_full() }
+          % if user_ask_role == "defendant" and confidential_contact_info_yn:
+          Confidential/alternative address:
+          % endif
+          ${ users[0].address.line_one() }
+          ${ users[0].address.line_two() }
+          ${ word("Does not have phone") if users[0].no_phone_number else phone_number_formatted(users[0].phone_number) }
+          % if defined("users[0].email"):
+          ${ users[0].email }
+          % endif
       - plaintiff_previous_name: |
           % if other_parties[0].has_previous_name:
           ${ other_parties[0].previous_first_name + " " + other_parties[0].previous_middle_name + " " + other_parties[0].previous_last_name }
@@ -1006,6 +1112,18 @@ attachment:
           % else:
           ${ users[0].name_full() }
           % endif
+      - plaintiffs_attorney_block: |
+          % if other_parties[0].has_attorney:
+          ${ other_parties[0].attorney.name_full() }
+          % if showifdef("other_parties[0].attorney.bar_number"):
+          ${ other_parties[0].attorney.bar_number }
+          % endif
+          ${ other_parties[0].attorney.address.line_one() }
+          ${ other_parties[0].attorney.address.line_two() }
+          ${ phone_number_formatted(other_parties[0].attorney.phone_number) if showifdef("other_parties[0].attorney.phone_number") else "" }
+          % endif
+      - defendants_attorney_block: |
+          Self-represented
       - marriage_date: ${ marriage.date }
       - marriage_location: |
           ${ marriage.address.city + ", " + (marriage.address.county + " County, " if marriage.address.country == "US" and hasattr(marriage.address, "county") and marriage.address.county else "") + (state_name(marriage.address.state) if marriage.address.country == "US" else country_name(marriage.address.country)) }

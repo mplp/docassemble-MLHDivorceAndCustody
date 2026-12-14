@@ -466,14 +466,14 @@ review:
 #
   - raw html: |
       ${ next_accordion("""<h2>The Defendant's Basic Information</h2>""") }
-    show if: tool_ID in ["custody_complaint", "custody_anwer"] and other_parties[0].name.attribute_defined("first")
+    show if: tool_ID in ["custody_complaint", "custody_answer"] and other_parties[0].name.attribute_defined("first")
   - raw html: |
       ${ next_accordion("""<h2>Spouse's Basic Information</h2>""") }
-    show if: tool_ID in ["divorce_complaint", "divorce_anwer", "JOD_only"] and other_parties[0].name.attribute_defined("first")
+    show if: tool_ID in ["divorce_complaint", "divorce_answer", "JOD_only"] and other_parties[0].name.attribute_defined("first")
   - Edit:
       - other_parties[0].name.first
     button: |
-      % if tool_ID in ["custody_complaint", "custody_anwer"]:
+      % if tool_ID in ["custody_complaint", "custody_answer"]:
       ### The Defendant's name
       % else:
       ### Spouse's name
@@ -574,7 +574,7 @@ review:
   - Edit:
       - other_parties[0].mailing_address.yesno
     button: |
-      % if tool_ID in ["custody_complaint", "custody_anwer"]:
+      % if tool_ID in ["custody_complaint", "custody_answer"]:
       ### Defendant has a different mailing address
       % else:
       ### Your spouse has a different mailing address
@@ -587,7 +587,7 @@ review:
   - Edit:
       - other_parties[0].address.county
     button: |
-      % if tool_ID in ["custody_complaint", "custody_anwer"]:
+      % if tool_ID in ["custody_complaint", "custody_answer"]:
       ### Defendant's County
       % else:
       ### Spouse's County
@@ -603,7 +603,7 @@ review:
   - Edit:
       - other_parties[0].no_phone_number
     button: |
-      % if tool_ID in ["custody_complaint", "custody_anwer"]:
+      % if tool_ID in ["custody_complaint", "custody_answer"]:
       ### Defendant's phone number
       % else:
       ### Spouse's phone number
@@ -615,7 +615,7 @@ review:
   - Edit:
       - other_parties[0].email
     button: |
-      % if tool_ID in ["custody_complaint", "custody_anwer"]:
+      % if tool_ID in ["custody_complaint", "custody_answer"]:
       ### Defendant's email address
       % else:
       ### Spouse's email address
@@ -711,10 +711,10 @@ review:
 # ---------- OP occupation, income, insurance ----------
   - raw html: |
       ${ next_accordion("""<h2>The Defendant's Income, Job, Insurance, etc.</h2>""") }
-    show if: tool_ID in ["custody_complaint", "custody_anwer"] and defined('other_parties[0].has_job')
+    show if: tool_ID in ["custody_complaint", "custody_answer"] and defined('other_parties[0].has_job')
   - raw html: |
       ${ next_accordion("""<h2>Spouse's Income, Job, Insurance, etc.</h2>""") }
-    show if: tool_ID in ["divorce_complaint", "divorce_anwer", "JOD_only"] and defined('other_parties[0].has_job')
+    show if: tool_ID in ["divorce_complaint", "divorce_answer", "JOD_only"] and defined('other_parties[0].has_job')
     # if it's a simple case with very little of this info collected, the public assistance question should just go under the accordion above
   - Edit:
       - other_parties[0].has_job
