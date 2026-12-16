@@ -1882,10 +1882,12 @@ review:
 #
   - Edit:
       - invalidate:
+        - marriage.personal_property_acquired
         - marriage.personal_property_division_agreement
         - marriage.personal_property_division_actual
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
+        - marriage.personal_property_need_items
       - marriage.personal_property_info
       - marriage.personal_property_acquired
       - follow up:
