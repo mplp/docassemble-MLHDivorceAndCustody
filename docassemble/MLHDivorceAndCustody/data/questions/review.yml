@@ -1882,8 +1882,6 @@ review:
 #
   - Edit:
       - invalidate:
-        - marriage.personal_property_division_agreement
-        - marriage.personal_property_division_actual
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
       - marriage.personal_property_info
@@ -1966,8 +1964,6 @@ review:
 # ---------- vehicles ----------
 #
   - Edit:
-      - invalidate:
-        - marriage.vehicles.keep_own
       - marriage.vehicles.info
       - marriage.vehicles.any
       - follow up:
@@ -1976,7 +1972,7 @@ review:
       ### Do you and your spouse own any vehicles (car, boat, trailer, motorcycle, snowmobile, etc.)?
         - ${word(yesno(marriage.vehicles.any))}
 
-      % if marriage.vehicles.attribute_defined("keep_own"):
+      % if marriage.vehicles.any:
       ### How do you want to divide your vehicles?
       % if marriage.vehicles.keep_own:
         - Each party will keep the vehicle(s) now in his or her possession and titled in <u>only</u> his or her name. The party keeping the vehicle(s) is fully responsible to pay any debt related to the vehicle(s). The other party will have no claim to any vehicle(s) in the other's name and possession.
@@ -2009,14 +2005,13 @@ review:
 #
   - Edit:
       - invalidate:
-        - marriage.debts.any
-        - marriage.debts.pay_debts_in_own_names
-        - marriage.debts.agree_responsibility_debts_own_name
-        - marriage.debts.any_in_both_names
-        - marriage.debts.agree_responsibility_debts_both_names
         - send_plaintiff_debts_to_addendum
         - send_defendant_debts_to_addendum
       - marriage.debts.info
+      - marriage.debts.any
+      - follow up:
+        - marriage.debts.pay_debts_in_own_names
+        - marriage.debts.any_in_both_names
       - recompute:
         - marriage.debts.need_items
       - follow up:
@@ -2450,16 +2445,17 @@ content: |
   % endif
   % endif
 ---
+# note "defined" references are to deal with/allow fixing of past errors caused by things being invalidated via review process but nothing actually being selected (navigated away during editing) on personal_property_acquired screen
 template: property_review_template
 content: |
     ### Did you and your spouse acquire personal property during the marriage?
       - ${word(yesno(marriage.personal_property_acquired))}
 
-    % if marriage.personal_property_acquired:
+    % if marriage.personal_property_acquired and defined('marriage.personal_property_division_agreement'):
     ### Have you and your spouse reached an agreement about how all personal property will be divided?
       - ${word(yesno(marriage.personal_property_division_agreement))}
 
-    % if tool_ID in ["divorce_complaint", "JOD_only"] and marriage.personal_property_division_agreement:
+    % if tool_ID in ["divorce_complaint", "JOD_only"] and marriage.personal_property_division_agreement and defined('marriage.personal_property_division_actual'):
     ### Have you and your spouse **actually divided** all the personal property based on your agreement?
       - ${word(yesno(marriage.personal_property_division_actual))}
     % endif

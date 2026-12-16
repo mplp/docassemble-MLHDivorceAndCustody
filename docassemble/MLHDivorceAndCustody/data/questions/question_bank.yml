@@ -2699,6 +2699,7 @@ fields:
     field: marriage.debts.any
     datatype: yesnoradio
 ---
+if: marriage.debts.any
 id: marriage.debts.pay_debts_in_own_names
 question: |
   ${marriage.debts.question_text}
@@ -2713,6 +2714,7 @@ fields:
       variable: marriage.debts.pay_debts_in_own_names
       is: False
 ---
+if: marriage.debts.any
 id: marriage.debts.any_in_both_names
 question: |
   ${marriage.debts.question_text}
