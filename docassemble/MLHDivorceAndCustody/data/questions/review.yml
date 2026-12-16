@@ -1964,8 +1964,6 @@ review:
 # ---------- vehicles ----------
 #
   - Edit:
-      - invalidate:
-        - marriage.vehicles.keep_own
       - marriage.vehicles.info
       - marriage.vehicles.any
       - follow up:
@@ -2007,14 +2005,13 @@ review:
 #
   - Edit:
       - invalidate:
-        - marriage.debts.any
-        - marriage.debts.pay_debts_in_own_names
-        - marriage.debts.agree_responsibility_debts_own_name
-        - marriage.debts.any_in_both_names
-        - marriage.debts.agree_responsibility_debts_both_names
         - send_plaintiff_debts_to_addendum
         - send_defendant_debts_to_addendum
       - marriage.debts.info
+      - marriage.debts.any
+      - follow up:
+        - marriage.debts.pay_debts_in_own_names
+        - marriage.debts.any_in_both_names
       - recompute:
         - marriage.debts.need_items
       - follow up:
