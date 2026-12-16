@@ -1972,7 +1972,7 @@ review:
       ### Do you and your spouse own any vehicles (car, boat, trailer, motorcycle, snowmobile, etc.)?
         - ${word(yesno(marriage.vehicles.any))}
 
-      % if marriage.vehicles.attribute_defined("keep_own"):
+      % if marriage.vehicles.any:
       ### How do you want to divide your vehicles?
       % if marriage.vehicles.keep_own:
         - Each party will keep the vehicle(s) now in his or her possession and titled in <u>only</u> his or her name. The party keeping the vehicle(s) is fully responsible to pay any debt related to the vehicle(s). The other party will have no claim to any vehicle(s) in the other's name and possession.
