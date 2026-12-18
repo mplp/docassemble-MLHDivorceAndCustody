@@ -5249,16 +5249,7 @@ if: kids_had_other_custodian
 event: other_custodian_kickout
 question: This tool is not right for you
 subquestion: |
-  We're sorry. You cannot use this tool if
-  % if tool_ID in ["custody_complaint", "custody_answer"]:
-  ${ comma_and_list(children.filter(legal_parent='both'), and_string='or') } (the ${ children.filter(legal_parent='both').as_noun() } who you want to include as the subject of the custody case) ${ children.filter(legal_parent="both").does_verb('have') } lived with a legal custodian other than a parent during the past five years.
-
-  % if len(children.filter(legal_parent="both")) > 1:
-  If you want to start a custody case with just some of these children instead, you can change which children you include in your custody papers by using the **Review / Edit** link.
-  % endif
-  % else:
-  any of your and ${ other_parties[0] }'s minor children have lived with a legal custodian other than a parent during the past five years.
-  % endif
+  We're sorry. You cannot use this tool if any of your and ${ other_parties[0] }'s minor children have lived with a legal custodian other than a parent during the past five years.
   
   You may want to speak with a lawyer. ${MLH_GUIDE_FULL}
 ---
@@ -5280,7 +5271,8 @@ subquestion: |
   
   You may want to speak with a lawyer. ${MLH_GUIDE_FULL}
 ---
-id: children disqualifiers
+if: tool_ID in ["divorce_complaint", "divorce_answer", "JOD_only"]
+id: children disqualifiers divorce
 question: |
   Minor children -- special situations
 subquestion: |
@@ -5337,6 +5329,46 @@ subquestion: |
 fields:
   - Do you want to continue?: temporary_order_kids_exit
     datatype: noyesradio
+---
+if: tool_ID in ["custody_complaint", "custody_answer"]
+code: |
+  for child in children:
+    if child.legal_parent == "both":
+      child.current_legal_custodian
+
+  interview_order_other_custodians_claims = True
+---
+id: child has current legal custodian?
+question: "${ children[i] }: Special situations"
+fields:
+  - Does ${ children[i] } live with a {legal custodian} who is **not** one of their parents?: children[i].has_current_legal_custodian
+    datatype: yesnoradio
+  # stop here if there's only one potential child for case and they have current custodian
+  - note: |
+      The forms that you make with this tool will name ${ children[i].familiar() } and say that they have a nonparent legal custodian. ${ children[i].familiar() } will be excluded from the provisions of the Order Regarding Complaint for Custody, Parenting Time, and Child Support. 
+      
+      If you want to ask a court to end a guardianship or a third party custody order, you have to file a motion in the case that appointed the guardian or granted custody to the legal custodian.
+    js show if: |
+      val("children[i].has_current_legal_custodian") === true && ${ "true" if len(children.filter(legal_parent="both")) > 1 else "false" }
+  - Enter the full name of ${ children[i].familiar() } legal custodian: children[i].current_legal_custodian_name
+    js show if: |
+      val("children[i].has_current_legal_custodian") === true && ${ "true" if len(children.filter(legal_parent="both")) > 1 else "false" }
+  - Legal custodian's address: children[i].current_legal_custodian_address
+    js show if: |
+      val("children[i].has_current_legal_custodian") === true && ${ "true" if len(children.filter(legal_parent="both")) > 1 else "false" }
+---
+id: current legal custodian
+if: children[i].has_current_legal_custodian and len(children.filter(legal_parent="both")) > 1
+question: Which court case established ${ children[i] } legal custodian
+fields:
+  - Choose the case with the guardianship order or the order giving custody to a third party: children[i].legal_custodian_case
+    datatype: object_radio
+    code: |
+      [
+      for case in prior_family_cases:
+      [case, case.docket_number],
+      endfor
+      ]
 ---
 id: specify which parent child lives with
 question: Who ${ children[i] } lives with
