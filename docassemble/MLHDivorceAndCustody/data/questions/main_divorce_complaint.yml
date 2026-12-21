@@ -279,7 +279,7 @@ subquestion: |
   % if marriage.personal_property_need_items:
   ### ${marriage.accounts.question_text}
 
-  % if marriage.accounts and len(marriage.accounts.complete_elements()) > 1:
+  % if len(marriage.accounts.complete_elements()) > 1:
   % for idx, item in enumerate(marriage.accounts):
   % if defined("item.kind"): # allow fix for stuck user who could not access review screen
     - **${ordinal(idx, capitalize=True)} account or investment**
