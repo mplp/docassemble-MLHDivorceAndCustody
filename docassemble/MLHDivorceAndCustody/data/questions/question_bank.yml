@@ -75,7 +75,7 @@ question: |
 subquestion: |
   ${x.there_is_another_template}
 
-  % if x:
+  % if len(x.complete_elements()) > 0:
   So far, you have listed&colon;
 
   ${x.table}
