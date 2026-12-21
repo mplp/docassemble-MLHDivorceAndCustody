@@ -1906,20 +1906,17 @@ review:
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
-        - interview_order_personal_property
       - marriage.accounts.revisit
     button: |
       ### ${marriage.accounts.question_text}
 
-      % if len(marriage.accounts.complete_elements()) > 0:
+      % if marriage.accounts:
       % for idx, item in enumerate(marriage.accounts):
-      % if defined("item.kind"): # allow fix for stuck user who could not access review screen
         - **${ordinal(idx, capitalize=True)} account or investment**
           - **Type:** ${item.kind}${word(": ") + item.describe_other if item.kind == "Other Investment" else ""}
           - **Location:** ${item.source}
           - **Amount or Value:** ${currency(item.balance)}
           - **Award:** ${item.owner}
-      % endif
       % endfor
       % else:
         - None

@@ -263,38 +263,13 @@ code: |
   stepchildren_for_addendum
   plaintiffs
   defendants
-  special_test_screen
 
   al_user_bundle.downloads_ready
   nav.set_section("signpost_done")
   snapshot_download
   MLH_download
 ---
-id: testscreeeeeeen
-question: Test
-continue button field: special_test_screen
-subquestion: |
-  % if interview_order_personal_property:
-  % if marriage.accounts.revisit:
-  % if marriage.personal_property_need_items:
-  ### ${marriage.accounts.question_text}
 
-  % if len(marriage.accounts.complete_elements()) > 1:
-  % for idx, item in enumerate(marriage.accounts):
-  % if defined("item.kind"): # allow fix for stuck user who could not access review screen
-    - **${ordinal(idx, capitalize=True)} account or investment**
-      - **Type:** ${item.kind}${word(": ") + item.describe_other if item.kind == "Other Investment" else ""}
-      - **Location:** ${item.source}
-      - **Amount or Value:** ${currency(item.balance)}
-      - **Award:** ${item.owner}
-  % endif
-  % endfor
-  % else:
-    - None
-  % endif
-  % endif
-  % endif
-  % endif
 # ====================================================================
 ## interview_order - for testing divorce instructions
 # ====================================================================
