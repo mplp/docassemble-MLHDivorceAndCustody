@@ -1884,6 +1884,7 @@ review:
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
+        - interview_order_personal_property
       - marriage.personal_property_info
       - marriage.personal_property_acquired
       - follow up:
