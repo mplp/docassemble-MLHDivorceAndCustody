@@ -263,11 +263,11 @@ code: |
   stepchildren_for_addendum
   plaintiffs
   defendants
+  special_test_screen
 
   al_user_bundle.downloads_ready
   nav.set_section("signpost_done")
   snapshot_download
-  special_test_screen
   MLH_download
 ---
 id: testscreeeeeeen
