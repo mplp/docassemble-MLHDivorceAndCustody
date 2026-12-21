@@ -2252,11 +2252,6 @@ validation code: |
   # regenerate downloads
   # note: once we decide on new review screen button placement, we can maybe trigger this from the specific review screen button on the download screen instead of doing this. See. Quinten's documentation in https://github.com/SuffolkLITLab/docassemble-AssemblyLine/pull/1113
   undefine('al_user_bundle.generate_downloads_task', 'al_user_bundle.downloads_ready')
-  # try to fix exceptions with property and make sure review screens show up even if user navigated away during review process
-  if defined("interview_order_personal_property")and interview_order_personal_property:
-    marriage.accounts.revisit = True
-    marriage.other_pp.revisit = True
-    marriage.mobile_home.revisit = True
 ---
 #
 ### -------- Tables and Review Screens -------------------
