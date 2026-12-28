@@ -1903,7 +1903,9 @@ review:
       ${property_review_template}
     show if: tool_ID == "divorce_answer"
   - Edit:
-      - marriage.accounts.revisit
+      - marriage.accounts.there_are_any
+      - follow up:
+        - marriage.accounts.revisit
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
