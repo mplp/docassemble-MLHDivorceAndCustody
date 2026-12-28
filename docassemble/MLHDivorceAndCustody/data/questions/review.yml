@@ -1903,14 +1903,16 @@ review:
       ${property_review_template}
     show if: tool_ID == "divorce_answer"
   - Edit:
-      - marriage.accounts.revisit
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
+      - marriage.accounts.there_are_any
+      - follow up:
+        - marriage.accounts.revisit
     button: |
       ### ${marriage.accounts.question_text}
 
-      % if marriage.accounts:
+      % if len(marriage.accounts.complete_elements()) > 0:
       % for idx, item in enumerate(marriage.accounts):
         - **${ordinal(idx, capitalize=True)} account or investment**
           - **Type:** ${item.kind}${word(": ") + item.describe_other if item.kind == "Other Investment" else ""}
