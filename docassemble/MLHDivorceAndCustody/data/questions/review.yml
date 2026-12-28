@@ -1912,7 +1912,7 @@ review:
     button: |
       ### ${marriage.accounts.question_text}
 
-      % if marriage.accounts:
+      % if len(marriage.accounts.complete_elements()) > 0:
       % for idx, item in enumerate(marriage.accounts):
         - **${ordinal(idx, capitalize=True)} account or investment**
           - **Type:** ${item.kind}${word(": ") + item.describe_other if item.kind == "Other Investment" else ""}
@@ -2251,11 +2251,6 @@ validation code: |
   # regenerate downloads
   # note: once we decide on new review screen button placement, we can maybe trigger this from the specific review screen button on the download screen instead of doing this. See. Quinten's documentation in https://github.com/SuffolkLITLab/docassemble-AssemblyLine/pull/1113
   undefine('al_user_bundle.generate_downloads_task', 'al_user_bundle.downloads_ready')
-
-  # clean up marriage.accounts in case one is incompletely gathered
-  for i in reversed(range(len(marriage.accounts.elements))):
-    if not hasattr(marriage.accounts[i], 'type'):
-      del marriage.accounts[i]
 ---
 #
 ### -------- Tables and Review Screens -------------------
