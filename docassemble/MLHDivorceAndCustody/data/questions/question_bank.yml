@@ -102,6 +102,9 @@ fields:
   - label: Do you have any {marital} ${x.noun_pl} that have **not** already been {divided}?
     field: x.there_are_any
     datatype: yesnoradio
+validation code: |
+  if not x.there_are_any:
+    x.clear()
 ---
 generic object: DAList
 id: x.there_is_another
