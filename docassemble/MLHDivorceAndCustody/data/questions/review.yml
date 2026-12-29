@@ -1925,14 +1925,16 @@ review:
       % endif
     show if: marriage.personal_property_need_items
   - Edit:
-      - marriage.other_pp.revisit
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
+      - marriage.other_pp.there_are_any
+      - follow up:
+        - marriage.other_pp.revisit
     button: |
       ### ${marriage.other_pp.question_text}
 
-      % if marriage.other_pp:
+      % if len(marriage.other_pp.complete_elements()) > 0:
       % for idx, item in enumerate(marriage.other_pp):
         - **${ordinal(idx, capitalize=True)} item**
           - **Type** ${item.kind}
@@ -1944,14 +1946,16 @@ review:
       % endif
     show if: marriage.personal_property_need_items
   - Edit:
-      - marriage.mobile_home.revisit
       - invalidate:
         - send_plaintiff_personal_property_to_addendum
         - send_defendant_personal_property_to_addendum
+      - marriage.mobile_home.there_are_any
+      - follow up:
+        - marriage.mobile_home.revisit
     button: |
       ### ${marriage.mobile_home.question_text}
 
-      % if marriage.mobile_home:
+      % if len(marriage.mobile_home.complete_elements()) > 0:
       % for idx, item in enumerate(marriage.mobile_home):
         - **${ordinal(idx, capitalize=True)} mobile home**
           - **VIN:** ${item.kind}
