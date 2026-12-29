@@ -7,6 +7,9 @@ Michigan Legal Help
 Lemma Legal
 
 ## Changelog:
+* 12/29/26 2.1.5 make marriage.other_pp and .mobile_home exceptions fixable; cover more scenarios for those and .accounts
+* 12/28/26 2.1.4 make marriage.accounts exception fixable
+* 12/16/26 2.1.3 improve review screen logic to avoid exceptions and fix bug
 * 12/11/26 2.1.2 update divorce complaint and counterclaim forms to add full captions; fix review screen typos
 * 12/9/26  2.1.1 update MC21 template to share with name change tool; remove "depends on" to fix pa_supplemental_security exceptions
 * 11/25/26 2.1.0 update divorce instructions; fix issue of getting stuck on download screen; revamp past case collection to allow foreign and tribal cases; update survey method; various changes related to custody complaint tool work

@@ -69,7 +69,7 @@ code: |
 ---
 generic object: ALAssetList
 id: x.revisit
-if: (x.instanceName in ("marriage.accounts", "marriage.other_pp", "marriage.mobile_home") and marriage.personal_property_need_items) or (x.instanceName == "marriage.debts" and marriage.debts.need_items) or (x.instanceName == "marriage.vehicles" and marriage.vehicles.need_items) or x.instanceName == "marriage.real_property"
+if: (((x.instanceName == "marriage.accounts" and marriage.accounts.there_are_any) or (x.instanceName == "marriage.other_pp" and marriage.other_pp.there_are_any) or (x.instanceName == "marriage.mobile_home" and marriage.mobile_home.there_are_any)) and marriage.personal_property_need_items) or (x.instanceName == "marriage.debts" and marriage.debts.need_items) or (x.instanceName == "marriage.vehicles" and marriage.vehicles.need_items) or x.instanceName == "marriage.real_property"
 question: |
   ${x.question_text}
 subquestion: |
@@ -102,6 +102,9 @@ fields:
   - label: Do you have any {marital} ${x.noun_pl} that have **not** already been {divided}?
     field: x.there_are_any
     datatype: yesnoradio
+validation code: |
+  if not x.there_are_any:
+    x.clear()
 ---
 generic object: DAList
 id: x.there_is_another
@@ -2718,6 +2721,7 @@ fields:
     field: marriage.debts.any
     datatype: yesnoradio
 ---
+if: marriage.debts.any
 id: marriage.debts.pay_debts_in_own_names
 question: |
   ${marriage.debts.question_text}
@@ -2732,6 +2736,7 @@ fields:
       variable: marriage.debts.pay_debts_in_own_names
       is: False
 ---
+if: marriage.debts.any
 id: marriage.debts.any_in_both_names
 question: |
   ${marriage.debts.question_text}
@@ -3404,6 +3409,7 @@ code: |
     other_parties[0].attorney.phone_number
   interview_order_other_parties_attorney = True
 ---
+only sets: interview_order_personal_property
 code: |
   marriage.accounts
   marriage.other_pp
