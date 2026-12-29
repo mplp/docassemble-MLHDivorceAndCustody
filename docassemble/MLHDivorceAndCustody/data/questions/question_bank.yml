@@ -69,7 +69,7 @@ code: |
 ---
 generic object: ALAssetList
 id: x.revisit
-if: (((x.instanceName == "marriage.accounts" and marriage.accounts.there_are_any) or (x.instanceName == "marriage.other_pp" and marriage.other_pp.there_are_any) or (x.instanceName == "marriage.mobile_home" and marriage.mobile_home.there_are_any)) and marriage.personal_property_need_items) or (x.instanceName == "marriage.debts" and marriage.debts.need_items) or (x.instanceName == "marriage.vehicles" and marriage.vehicles.need_items) or x.instanceName == "marriage.real_property"
+if: (((x.instanceName == "marriage.accounts" and marriage.accounts.there_are_any) or x.instanceName in ("marriage.other_pp", "marriage.mobile_home")) and marriage.personal_property_need_items) or (x.instanceName == "marriage.debts" and marriage.debts.need_items) or (x.instanceName == "marriage.vehicles" and marriage.vehicles.need_items) or x.instanceName == "marriage.real_property"
 question: |
   ${x.question_text}
 subquestion: |
