@@ -1913,7 +1913,7 @@ review:
       ### ${marriage.accounts.question_text}
 
       % if len(marriage.accounts.complete_elements()) > 0:
-      % for idx, item in enumerate(marriage.accounts):
+      % for idx, item in enumerate(marriage.accounts.complete_elements()):
         - **${ordinal(idx, capitalize=True)} account or investment**
           - **Type:** ${item.kind}${word(": ") + item.describe_other if item.kind == "Other Investment" else ""}
           - **Location:** ${item.source}
@@ -1935,7 +1935,7 @@ review:
       ### ${marriage.other_pp.question_text}
 
       % if len(marriage.other_pp.complete_elements()) > 0:
-      % for idx, item in enumerate(marriage.other_pp):
+      % for idx, item in enumerate(marriage.other_pp.complete_elements()):
         - **${ordinal(idx, capitalize=True)} item**
           - **Type** ${item.kind}
           - **Description:** ${item.desc}
@@ -1956,7 +1956,7 @@ review:
       ### ${marriage.mobile_home.question_text}
 
       % if len(marriage.mobile_home.complete_elements()) > 0:
-      % for idx, item in enumerate(marriage.mobile_home):
+      % for idx, item in enumerate(marriage.mobile_home.complete_elements()):
         - **${ordinal(idx, capitalize=True)} mobile home**
           - **VIN:** ${item.kind}
           - **Location:** ${item.desc}
