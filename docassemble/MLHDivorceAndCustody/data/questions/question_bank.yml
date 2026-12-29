@@ -3615,8 +3615,7 @@ code: |
   set_child_home_choices
   set_parentage_reminder_logic
 
-  if kids_had_other_custodian:
-    other_custodian_kickout
+  interview_order_other_custodians_claims
   if third_party_custody_claim:
     third_party_custody_kickout
   if need_temporary_order_kids:
@@ -5259,6 +5258,28 @@ subquestion: |
   
   You may want to speak with a lawyer. ${MLH_GUIDE_FULL}
 ---
+id: current custodian requires case
+continue button field: prior_case_required_info
+question: You must enter a court case
+subquestion: |
+  You said that a child currently lives with a {legal custodian} other than you or ${other_parties[0]}.
+
+  You must enter the court case where the legal custodian was appointed. Tap **${MLH_continue_button_label}** now and add the case on the next screen.
+---
+id: custody tool legal custodian kickout
+event: custody_legal_custodian_exit
+question: This tool is not right for you
+subquestion: |
+  % if len(children.filter(legal_parent="both")) > 1:
+  We're sorry. All of your and ${ other_parties[0] }'s children who could be included in a custody case currently live with another {legal custodian}. This tool cannot create forms for a custody case for children who live with another legal custodian.
+
+  You may want to speak with a lawyer. ${MLH_GUIDE_FULL}
+  % else:
+  We're sorry. This tool cannot create forms for a custody case for children who live with another {legal custodian}.
+
+  You may want to speak with a lawyer. ${MLH_GUIDE_FULL}
+  % endif      
+---
 id: kickout for third party custody claim
 if: third_party_custody_claim
 event: third_party_custody_kickout
@@ -5282,11 +5303,7 @@ id: children disqualifiers divorce
 question: |
   Minor children -- special situations
 subquestion: |
-  % if tool_ID in ["custody_complaint", "custody_answer"]:
-  These questions are about your and ${ other_parties[0] }'s minor ${ children.filter(legal_parent='both').as_noun() } who will be the subject of your custody case: **${ comma_and_list(children.filter(legal_parent='both')) }**.
-  % else:
   These questions are about your and ${ other_parties[0] }'s minor ${ children.filter(legal_parent='both').as_noun() }: **${ comma_and_list(children.filter(legal_parent='both')) }**.
-  % endif
 fields:
   - label: |
       % if len(children.filter(legal_parent="both")) > 1:
@@ -5323,6 +5340,33 @@ fields:
     field: need_temporary_order_kids
     datatype: yesnoradio
 ---
+if: tool_ID in ["custody_complaint", "custody_answer"]
+id: children disqualifiers custody
+question: |
+  Minor children -- special situations
+subquestion: |
+  These questions are about your and ${ other_parties[0] }'s minor ${ children.filter(legal_parent='both').as_noun() } who will be the subject of your custody case: **${ comma_and_list(children.filter(legal_parent='both')) }**.
+fields:
+  - label: |
+      % if len(children.filter(legal_parent="both")) > 1:
+      Are there any other adults (besides you and your spouse) who may have a legal right to custody or parenting time of any of these minor children?
+      % else:
+      Are there any other adults (besides you and your spouse) who may have a legal right to custody or parenting time for ${ children.filter(legal_parent='both') }?
+      % endif
+    field: third_party_custody_claim
+    datatype: yesnoradio
+  - label: |
+      % if len(children.filter(legal_parent="both")) > 1:
+      Do you believe that a temporary custody order is needed to protect these children because they have been abused, mistreated, threatened, or neglected?
+      % else:
+      Do you believe that a temporary custody order is needed to protect ${ children.filter(legal_parent='both') } because they have been abused, mistreated, threatened, or neglected?
+      % endif
+    show if:
+      variable: third_party_custody_claim
+      is: False
+    field: need_temporary_order_kids
+    datatype: yesnoradio
+---
 id: temporary order warning
 question: |
   **WARNING! This tool may not be right for you.**
@@ -5338,9 +5382,23 @@ fields:
 ---
 if: tool_ID in ["custody_complaint", "custody_answer"]
 code: |
-  for child in children:
-    if child.legal_parent == "both":
-      child.current_legal_custodian
+  if len(children.filter(legal_parent="both")) > 1:
+    for child in children:
+      if child.legal_parent == "both":
+        if child.has_current_legal_custodian:
+          if len(prior_family_cases.complete_elements()) < 1:
+            prior_case_required_info
+            add_custodian_case
+          child.legal_custodian_case
+
+    if len(children.filter(legal_parent="both").filter(has_current_legal_custodian=False)) < 1:
+      custody_legal_custodian_exit
+
+  else:
+    for child in children:
+      if child.legal_parent == "both":
+        if child.has_current_legal_custodian:
+          custody_legal_custodian_exit
 
   interview_order_other_custodians_claims = True
 ---
@@ -5365,16 +5423,16 @@ fields:
 ---
 id: current legal custodian
 if: children[i].has_current_legal_custodian and len(children.filter(legal_parent="both")) > 1
-question: Which court case established ${ children[i] } legal custodian
+question: Which court case established ${ children[i] }'s legal custodian
 fields:
   - Choose the case with the guardianship order or the order giving custody to a third party: children[i].legal_custodian_case
-    datatype: object_radio
-    code: |
-      [
-      for case in prior_family_cases:
-      [case, case.docket_number],
-      endfor
-      ]
+    datatype: object
+    object labeler: |
+      lambda y: word(prior_family_case_types_ordered[y.type]) + word(" case number ") + word(y.docket_number)
+    choices: |
+      [case for case in prior_family_cases]
+  - note: |
+      If the case is **not** listed in the dropdown menu above: ${ action_button_html(url_action('add_custodian_case'), label='Add case now', color='info') }
 ---
 id: specify which parent child lives with
 question: Who ${ children[i] } lives with
@@ -6570,7 +6628,7 @@ validation code: |
     for item in list(prior_family_cases.elements):
       if not defined(item.attr_name('complete')):
         prior_family_cases.remove(item)
-    undefine("prior_family_cases.there_are_any")
+    #undefine("prior_family_cases.there_are_any") #NOTE having this here causes problems if you change answer to no controlling case after adding other prior family cases, but I'm sure I added it for a reason in the first place so ...?
 ---
 if: controlling_custody_case == "yes_one" and controlling_case_location == "Michigan"
 id: custody complaint Michigan custody case followup single

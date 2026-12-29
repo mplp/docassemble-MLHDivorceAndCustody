@@ -1168,6 +1168,7 @@ review:
         - need_temporary_order_kids
         - temporary_order_kids_exit
         - interview_order_home_state
+        - interview_order_other_custodians_claims
         - set_children_home_state_info
         - interview_order_custody_where_kids_live
         - all_kids_spend_time_with_other_parent
@@ -1263,6 +1264,7 @@ review:
         - need_temporary_order_kids
         - temporary_order_kids_exit
         - interview_order_home_state
+        - interview_order_other_custodians_claims
         - set_children_home_state_info
         - interview_order_custody_where_kids_live
         - all_kids_spend_time_with_other_parent
@@ -2465,3 +2467,30 @@ content: |
       - ${word(yesno(marriage.personal_property_division_actual))}
     % endif
     % endif
+---
+id: add_custodian_case
+continue button field: add_custodian_case
+question: |
+  Add a court case
+subquestion: |
+  Add the case where a legal custodian was appointed.
+
+  % if len(prior_family_cases.complete_elements()) > 0:
+  ## You already added:
+  % endif  
+  
+  ${ prior_family_cases.add_custodian_case }
+
+  ${ prior_family_cases.add_action() }
+validation code:
+  invalidate("venue", "check_for_required_venue", "court_index", "the_court", "the_foc")
+---
+id: prior family cases table when custodian case is missing
+table: prior_family_cases.add_custodian_case
+rows: prior_family_cases
+columns:
+  - Case No.: row_item.docket_number
+  - Type: prior_family_case_types_ordered[row_item.type]
+  - Location: |
+      " ".join((row_item.county, "County", state_name(row_item.state))) if row_item.country == "US" and not row_item.in_tribal_court else " ".join(("Tribal court in", state_name(row_item.state))) if row_item.country == "US" and row_item.in_tribal_court else country_name(row_item.country) if row_item.country != "US" else "Error"
+delete buttons: False
