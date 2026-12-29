@@ -5390,6 +5390,8 @@ code: |
             prior_case_required_info
             add_custodian_case
           child.legal_custodian_case
+          # if child.past_legal_custodian:
+            
 
     if len(children.filter(legal_parent="both").filter(has_current_legal_custodian=False)) < 1:
       custody_legal_custodian_exit
@@ -5405,7 +5407,7 @@ code: |
 id: child has current legal custodian?
 question: "${ children[i] }: Special situations"
 fields:
-  - Does ${ children[i] } live with a {legal custodian} who is **not** one of their parents?: children[i].has_current_legal_custodian
+  - Does ${ children[i] } **currently** live with a {legal custodian} who is **not** one of their parents?: children[i].has_current_legal_custodian
     datatype: yesnoradio
   # stop here if there's only one potential child for case and they have current custodian
   - note: |
@@ -5420,6 +5422,10 @@ fields:
   - Legal custodian's address: children[i].current_legal_custodian_address
     js show if: |
       val("children[i].has_current_legal_custodian") === true && ${ "true" if len(children.filter(legal_parent="both")) > 1 else "false" }
+  - Has ${ children[i].familiar() } lived with a {legal custodian}, other than a parent, during the **past five years?**: children[i].past_legal_custodian
+    datatype: yesnoradio
+    js show if: |
+      val("children[i].has_current_legal_custodian") === false
 ---
 id: current legal custodian
 if: children[i].has_current_legal_custodian and len(children.filter(legal_parent="both")) > 1
@@ -5433,6 +5439,23 @@ fields:
       [case for case in prior_family_cases]
   - note: |
       If the case is **not** listed in the dropdown menu above: ${ action_button_html(url_action('add_custodian_case'), label='Add case now', color='info') }
+---
+id: past legal custodians in past 5 years
+if: tool_ID in ["custody_complaint", "custody_answer"]
+question: Other legal custodians
+fields:
+  - Has ${ children[i] } lived with any **other** non-parent {legal custodians} during the **past five years?**: children[i].past_legal_custodian
+    datatype: yesnoradio
+---
+id: past_legal_custodian info
+if: tool_ID in ["custody_complaint", "custody_answer"]
+question: Other legal custodians
+  - Enter the full name of ${ children[i].familiar() } legal custodian: children[i].current_legal_custodian_name
+
+  - Legal custodian's address: children[i].current_legal_custodian_address
+
+maybe treat this more like past addresses? need to be able to add multiple
+waiting to hear from amy whether we need to associate past guardians with specific children or if it can just be a general list
 ---
 id: specify which parent child lives with
 question: Who ${ children[i] } lives with
