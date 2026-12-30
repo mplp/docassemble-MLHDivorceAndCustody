@@ -40,6 +40,9 @@ objects:
       complete_attribute="complete",
       object_type = DAObject
       )
+  - past_custodians: ALPeopleList.using(
+      complete_attribute="complete",
+      )
   - children_previous_address: DAList.using(
       complete_attribute="complete",
       object_type = ALAddress
@@ -3616,6 +3619,7 @@ code: |
   set_parentage_reminder_logic
 
   interview_order_other_custodians_claims
+  past_custodians.gather()
   if third_party_custody_claim:
     third_party_custody_kickout
   if need_temporary_order_kids:
@@ -5307,11 +5311,7 @@ subquestion: |
 fields:
   - label: |
       % if len(children.filter(legal_parent="both")) > 1:
-      % if tool_ID in ["custody_complaint", "custody_answer"]:
-      Have any of the children listed above lived with a legal custodian, other than a parent, during the past five years? (For example, because of a child protective services case, a minor guardianship, or a third-party custody order.)      
-      % else:
       Have any of your and ${ other_parties[0] }'s children lived with a legal custodian, other than a parent, during the past five years? (For example, because of a child protective services case, a minor guardianship, or a third-party custody order.)
-      % endif
       % else:
       Has your child ${ children.filter(legal_parent='both') } lived with a legal custodian, other than a parent, during the past five years? (For example, because of a child protective services case, a minor guardianship, or a third-party custody order.)
       % endif
@@ -5367,6 +5367,42 @@ fields:
     field: need_temporary_order_kids
     datatype: yesnoradio
 ---
+if: tool_ID in ["custody_complaint", "custody_answer"]
+id: who children lived with past 5 years
+question: |
+  Who the children lived with during the last 5 years
+subquestion: |
+  These questions are about your and ${ other_parties[0] }'s minor ${ children.filter(legal_parent='both').as_noun() }: **${ comma_and_list(children.filter(legal_parent='both')) }**.
+fields: 
+  - note: |
+      ## Parents
+  - label: |
+      % if len(children.filter(legal_parent="both")) > 1:
+      During the **last five years,** which parent have your children lived with?
+      % else:
+      During the **last five years,** which parent has ${ children.filter(legal_parent='both') } lived with?
+      % endif
+    field: children_lived_with_which_parent_past
+    datatype: radio
+    choices:
+      - Me: users[0]
+      - ${ other_parties[0] }: other_parties[0]
+      - Both of us: both
+  - note: |
+      <hr>
+
+      ## Other {legal custodians}
+
+      You don't need to include *current* legal custodians. This question is about who a child may have lived with in the **past.**
+  - label: |
+      % if len(children.filter(legal_parent="both")) > 1:
+      Did any of the children listed above live with a {legal custodian}, other than a parent, during the **last five years?**   
+      % else:
+      Did your child ${ children.filter(legal_parent='both') } live with a {legal custodian}, other than a parent, during the **last five years?** 
+      % endif
+    field: past_custodians.there_are_any
+    datatype: yesnoradio
+---
 id: temporary order warning
 question: |
   **WARNING! This tool may not be right for you.**
@@ -5380,6 +5416,88 @@ fields:
   - Do you want to continue?: temporary_order_kids_exit
     datatype: noyesradio
 ---
+code: |
+  past_custodians[i].address.address
+  past_custodians[i].complete = True
+---
+table: past_custodians.table
+rows: past_custodians
+columns:
+  - Name: row_item
+  - Address: row_item.address.on_one_line()
+edit:
+  - address.address
+delete buttons: True
+confirm: True
+---
+#TODO possibly revisit this address and use similar code to marriage.real_property's address for real interview if having defaults seems helpful.
+id: past custodians
+question: |
+  ${capitalize(ordinal(i))} past legal custodian
+subquestion: |
+  Enter the current information for the ${ordinal(i)} past {legal custodian}.
+fields:
+  - Legal custodian's first name: past_custodians[i].name.first
+  - Legal custodian's last name: past_custodians[i].name.last
+  - label: Current Street Address or PO Box
+    field: past_custodians[i].address.address
+    address autocomplete: True
+  - label: Apartment, suite, etc
+    field: past_custodians[i].address.unit
+    required: False
+  - label: City
+    field: past_custodians[i].address.city
+  - label: State or Province (two-letter abbreviation for U.S. states)
+    field: past_custodians[i].address.state
+    default: MI
+    input type: datalist
+    code: |
+      states_list()
+    required: False
+  - label: Zip or Postal Code
+    field: past_custodians[i].address.zip
+    required: False
+  - label: Country or Territory
+    field: past_custodians[i].address.country
+    default: "US"
+    code: |
+      countries_list()
+    required: False
+---
+id: any more past legal custodians?
+question: |
+  Any more past legal custodians?
+subquestion: |
+  So far, you have listed&colon;
+
+  ${past_custodians.table}
+fields:
+  - label: |
+      Are there any more past {legal custodians} from the last five years to add?
+    field: past_custodians.there_is_another
+    datatype: yesnoradio
+---
+id: past_custodians.revisit
+if: past_custodians.there_are_any
+question: |
+  Past legal custodians
+subquestion: |
+  List all past {legal custodians} the ${ children.filter(legal_parent='both').as_noun() } lived with in the past 5 years.
+
+  You don't need to include *current* legal custodians. This question is about who a child may have lived with in the **past.**
+
+  % if len(past_custodians.complete_elements()) > 0:
+  So far, you have listed&colon;
+
+  ${past_custodians.table}
+  % endif
+
+  ${past_custodians.add_action(color="success", size="md")}
+continue button field: past_custodians.revisit
+validation code: |
+  if past_custodians.number_gathered() == 0:
+    validation_error("You said there is a past legal custodian. Use the Review/Edit button if this is untrue.")
+---
 if: tool_ID in ["custody_complaint", "custody_answer"]
 code: |
   if len(children.filter(legal_parent="both")) > 1:
@@ -5389,9 +5507,7 @@ code: |
           if len(prior_family_cases.complete_elements()) < 1:
             prior_case_required_info
             add_custodian_case
-          child.legal_custodian_case
-          # if child.past_legal_custodian:
-            
+          child.legal_custodian_case          
 
     if len(children.filter(legal_parent="both").filter(has_current_legal_custodian=False)) < 1:
       custody_legal_custodian_exit
@@ -5422,10 +5538,6 @@ fields:
   - Legal custodian's address: children[i].current_legal_custodian_address
     js show if: |
       val("children[i].has_current_legal_custodian") === true && ${ "true" if len(children.filter(legal_parent="both")) > 1 else "false" }
-  - Has ${ children[i].familiar() } lived with a {legal custodian}, other than a parent, during the **past five years?**: children[i].past_legal_custodian
-    datatype: yesnoradio
-    js show if: |
-      val("children[i].has_current_legal_custodian") === false
 ---
 id: current legal custodian
 if: children[i].has_current_legal_custodian and len(children.filter(legal_parent="both")) > 1
@@ -5446,16 +5558,6 @@ question: Other legal custodians
 fields:
   - Has ${ children[i] } lived with any **other** non-parent {legal custodians} during the **past five years?**: children[i].past_legal_custodian
     datatype: yesnoradio
----
-id: past_legal_custodian info
-if: tool_ID in ["custody_complaint", "custody_answer"]
-question: Other legal custodians
-  - Enter the full name of ${ children[i].familiar() } legal custodian: children[i].current_legal_custodian_name
-
-  - Legal custodian's address: children[i].current_legal_custodian_address
-
-maybe treat this more like past addresses? need to be able to add multiple
-waiting to hear from amy whether we need to associate past guardians with specific children or if it can just be a general list
 ---
 id: specify which parent child lives with
 question: Who ${ children[i] } lives with
